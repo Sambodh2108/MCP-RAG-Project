@@ -1,0 +1,842 @@
+[
+    {
+        "text": "INTERACTIVE STUDY GUIDE + INTERVIEW PREP\nGenAI & RAG Roadmap\nFrom Transformer to Deployment\nTransformer  →  Tokenization  →  Embeddings  →  LLM  →  Prompt Engineering  →  LLM APIs  →\nVector Databases  →  LangChain  →  Document Loaders  →  Text Splitters  →  Basic RAG  →\nAdvanced RAG  →  RAG Evaluation  →  Conversational RAG  →  Agentic RAG  →  Deployment\n16 modules   ·   code with comments   ·   89 interview questions   ·   self-test mode\nHow to use this PDF\n• Navigate: open the bookmarks panel in your PDF viewer, or click any line in the Contents. The footer on\nevery page has a ↑ Contents link.\n• Track progress: tick the checkboxes on the Progress Tracker page (modules) and in the Question Bank\n(questions you can answer confidently). Use Adobe Acrobat, Chrome, Edge or Firefox so ticks can",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 1
+    },
+    {
+        "text": "and in the Question Bank\n(questions you can answer confidently). Use Adobe Acrobat, Chrome, Edge or Firefox so ticks can be filled\nin.\n• Self-test: Part 7 lists questions only. Say your answer aloud, then click reveal answer to jump to the\nmodel answer, and click back to return.\n• Code: every snippet is commented. Model names and library APIs change, so check current docs before\nrunning.",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 1
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 2\nContents\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4PART 1: FOUNDATIONS\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4Module 1: Transformer\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6Module 2: Tokenization\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 7Module 3: Embeddings\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9Module 4: Large Language Models\n .",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 2
+    },
+    {
+        "text": ".  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9Module 4: Large Language Models\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 11PART 2: BUILDING WITH LLMS\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 11Module 5: Prompt Engineering\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 13Module 6: LLM APIs\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 15Module 7: Vector Databases\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 17PART 3:",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 2
+    },
+    {
+        "text": "7: Vector Databases\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 17PART 3: FRAMEWORKS & DATA\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 17Module 8: LangChain\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 19Module 9: Document Loaders\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 20Module 10: Text Splitters (Chunking)\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22PART 4: RAG\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 2
+    },
+    {
+        "text": ".  .  .  .  .  .  .  .  .  .  .  . 22PART 4: RAG\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22Module 11: Basic RAG\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24Module 12: Advanced RAG\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 27Module 13: RAG Evaluation\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 29Module 14: Conversational RAG\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 31M",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 2
+    },
+    {
+        "text": ".  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 31Module 15: Agentic RAG\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34PART 5: PRODUCTION\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 34Module 16: Deployment\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 38PART 6: INTERVIEW QUESTION BANK\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 48PART 7: SELF-TEST MODE",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 2
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 3\nProgress Tracker\nTick a module when you have read it, run the code, and can answer its questions.\nModule 1: Transformer Part 1: Foundations\nModule 2: Tokenization\nModule 3: Embeddings\nModule 4: Large Language Models\nModule 5: Prompt Engineering Part 2: Building with LLMs\nModule 6: LLM APIs\nModule 7: Vector Databases\nModule 8: LangChain Part 3: Frameworks & Data\nModule 9: Document Loaders\nModule 10: Text Splitters (Chunking)\nModule 11: Basic RAG Part 4: RAG\nModule 12: Advanced RAG\nModule 13: RAG Evaluation\nModule 14: Conversational RAG\nModule 15: Agentic RAG\nModule 16: Deployment Part 5: Production\nInterview Question Bank\nSelf-Test Mode\nSuggested pace: 2 modules per day for the first 8 days, then 2 days on the Question Bank, then Self-Test\nMode until yo",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 3
+    },
+    {
+        "text": "e\nSuggested pace: 2 modules per day for the first 8 days, then 2 days on the Question Bank, then Self-Test\nMode until you can answer from memory. Finish with the capstone project at the end of Module 16.",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 3
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 4\nPART 1: FOUNDATIONS\nModule 1: Transformer\nWhy it exists\nRNNs and LSTMs read tokens one at a time. That made them slow to train (no parallelism) and they forgot\ninformation from far back in the text. The 2017 paper Attention Is All You Need replaced recurrence with\nself-attention: every token looks at every other token directly and in parallel.\nCore idea: self-attention\nEach token is projected into three vectors:\n• Query (Q): what I am looking for\n• Key (K): what I contain\n• Value (V): the information I hand over if you attend to me\nAttention(Q, K, V) = softmax( Q K^T / sqrt(d_k) ) V\n• QK^T gives a similarity score between every pair of tokens.\n• Dividing by sqrt(d_k) stops dot products from growing large, which would saturate softmax and kill\ngradients",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 4
+    },
+    {
+        "text": "f tokens.\n• Dividing by sqrt(d_k) stops dot products from growing large, which would saturate softmax and kill\ngradients.\n• Softmax turns scores into weights, and the weights mix the Values.\nArchitecture pieces\n• Input embeddings: token IDs become vectors.\n• Positional encoding: attention has no sense of order, so position info is added (sinusoidal, learned, or\nRoPE in modern LLMs).\n• Multi-head attention: several heads run in parallel, each learning a different relationship (syntax,\ncoreference...).\n• Feed-forward network (FFN): a per-token MLP that adds non-linearity.\n• Residual connections + LayerNorm: keep deep stacks trainable.\n• Masked attention (decoder only): a token cannot see future tokens, which makes next-token prediction\npossible.\nThree families\nType Example Use\nEncoder-only B",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 4
+    },
+    {
+        "text": "ken cannot see future tokens, which makes next-token prediction\npossible.\nThree families\nType Example Use\nEncoder-only BERT Classification, embeddings, NER\nDecoder-only GPT, Llama, Claude Text generation (all modern chat LLMs)\nEncoder-decoder T5, BART Translation, summarization",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 4
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 5\nCode: self-attention from scratch\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nimport math\nclass SelfAttention(nn.Module):\n    def __init__(self, d_model, causal=False):\n        super().__init__()\n        # Learnable projections that create Q, K, V from the input\n        self.W_q = nn.Linear(d_model, d_model)\n        self.W_k = nn.Linear(d_model, d_model)\n        self.W_v = nn.Linear(d_model, d_model)\n        self.causal = causal\n    def forward(self, x):                       # x: (batch, seq_len, d_model)\n        Q, K, V = self.W_q(x), self.W_k(x), self.W_v(x)\n        d_k = Q.size(-1)\n        # (batch, seq, seq): similarity of every token with every token\n        scores = Q @ K.transpose(-2, -1) / math.sqrt(d_k)\n        if self.",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 5
+    },
+    {
+        "text": "): similarity of every token with every token\n        scores = Q @ K.transpose(-2, -1) / math.sqrt(d_k)\n        if self.causal:\n            # Upper-triangular mask hides future tokens (decoder behavior)\n            seq_len = x.size(1)\n            mask = torch.triu(torch.ones(seq_len, seq_len), diagonal=1).bool()\n            scores = scores.masked_fill(mask, float(\"-inf\"))\n        weights = F.softmax(scores, dim=-1)     # each row sums to 1\n        return weights @ V, weights             # weighted sum of Values\nx = torch.randn(1, 5, 16)                       # 1 sentence, 5 tokens, 16-dim\nout, w = SelfAttention(16, causal=True)(x)\nprint(out.shape)   # torch.Size([1, 5, 16])\nprint(w[0])        # lower-triangular: token i only sees tokens <= i\nKey points to remember\n• KV cache: during genera",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 5
+    },
+    {
+        "text": "])\nprint(w[0])        # lower-triangular: token i only sees tokens <= i\nKey points to remember\n• KV cache: during generation, Keys and Values of earlier tokens never change, so they are cached. Faster\ninference, but large GPU memory use.\n• Attention is O(n^2) in sequence length. Mitigations: FlashAttention, sparse or sliding-window attention.\n• BERT vs GPT: BERT is bidirectional (masked LM) and suits understanding; GPT is causal (next-token) and\nsuits generation.\nContents | Next: Module 2 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 5
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 6\nModule 2: Tokenization\nWhat it is\nLLMs do not read characters or words. They read tokens: sub-word chunks mapped to integer IDs. Pipeline:\ntext -> tokens -> IDs -> embeddings.\nWhy sub-words?\n• Word-level vocabularies are huge and cannot handle unseen words (OOV).\n• Character-level sequences are far too long.\n• Sub-word is the middle ground: common words stay whole, rare words split (unhappiness -> un + happi +\nness).\nMain algorithms\nAlgorithm Idea Used by\nBPE Start from characters or bytes, repeatedly merge the most frequent adjacent pair GPT, Llama\nWordPiece Like BPE, but merges chosen by likelihood gain BERT\nSentencePiece Language-agnostic, treats whitespace as a symbol T5, Llama\nCode: tiktoken\nimport tiktoken   # pip install tiktoken\nenc = tiktoken.",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 6
+    },
+    {
+        "text": "gnostic, treats whitespace as a symbol T5, Llama\nCode: tiktoken\nimport tiktoken   # pip install tiktoken\nenc = tiktoken.get_encoding(\"cl100k_base\")   # tokenizer used by GPT-3.5/4\ntext = \"Transformers are amazing!\"\nids = enc.encode(text)\nprint(ids)                                   # list of integer token IDs\nprint([enc.decode([i]) for i in ids])        # see each token as text\nprint(len(ids), \"tokens\")\n# Why it matters: cost and context limits are measured in TOKENS\ndef count_tokens(t): return len(enc.encode(t))\nprint(count_tokens(\"Hello world\"))           # few tokens\nprint(count_tokens(hindi_text))              # Hindi/Devanagari usually costs more tokens\nprint(count_tokens(\"1234567890\"))            # numbers often split into chunks\nCode: Hugging Face tokenizer\nfrom transformers import",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 6
+    },
+    {
+        "text": "okens(\"1234567890\"))            # numbers often split into chunks\nCode: Hugging Face tokenizer\nfrom transformers import AutoTokenizer\ntok = AutoTokenizer.from_pretrained(\"bert-base-uncased\")\nenc = tok(\"Tokenization is fun\", return_tensors=\"pt\")\nprint(tok.convert_ids_to_tokens(enc[\"input_ids\"][0]))\n# ['[CLS]', 'token', '##ization', 'is', 'fun', '[SEP]']   '##' = WordPiece continuation\nPractical gotchas (interviewers love these)\n• Cost and context are billed and capped in tokens. Roughly 1 token = 4 English characters = 0.75 words.\n• Non-English text (Hindi, Tamil) takes more tokens: higher cost, less usable context.\n• \"Count the r's in strawberry\" fails because the model sees tokens, not letters.\n• Arithmetic weakness partly comes from numbers being split inconsistently.\n• Tokenizers must m",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 6
+    },
+    {
+        "text": "ees tokens, not letters.\n• Arithmetic weakness partly comes from numbers being split inconsistently.\n• Tokenizers must match the model. The wrong one gives garbage.\n• Special tokens ([CLS], <|endoftext|>, chat-template tokens) control structure.\n◂ Module 1 | Contents | Next: Module 3 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 6
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 7\nModule 3: Embeddings\nWhat they are\nAn embedding is a dense vector (e.g. 384 or 1536 numbers) that captures the meaning of text. Similar\nmeanings land close together in vector space. This is the foundation of semantic search and RAG.\nTypes\n• Static (Word2Vec, GloVe): one vector per word, so \"bank\" is the same in \"river bank\" and \"money bank\".\n• Contextual (BERT and later): the vector depends on the surrounding words.\n• Sentence/document (SBERT, OpenAI text-embedding-3, BGE, E5): one vector per chunk of text, trained so\nrelated texts are close.\nMeasuring similarity\n• Cosine similarity: angle between vectors. The most common choice for text.\n• Dot product: equals cosine when vectors are normalized.\n• Euclidean (L2): straight-line distance.\nCode: semantic",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 7
+    },
+    {
+        "text": "ext.\n• Dot product: equals cosine when vectors are normalized.\n• Euclidean (L2): straight-line distance.\nCode: semantic search in a few lines\nfrom sentence_transformers import SentenceTransformer, util\n# pip install sentence-transformers\nmodel = SentenceTransformer(\"all-MiniLM-L6-v2\")   # 384-dim, small and fast\ndocs = [\n    \"How do I reset my password?\",\n    \"Steps to recover a forgotten login credential\",\n    \"Best pizza places in Pune\",\n    \"Transformers use self-attention\",\n]\nquery = \"I can't log into my account\"\n# Encode into vectors (normalize so dot product == cosine)\ndoc_emb = model.encode(docs, normalize_embeddings=True)\nq_emb = model.encode(query, normalize_embeddings=True)\n# Cosine similarity between the query and every document\nscores = util.cos_sim(q_emb, doc_emb)[0]\nfor score",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 7
+    },
+    {
+        "text": "ddings=True)\n# Cosine similarity between the query and every document\nscores = util.cos_sim(q_emb, doc_emb)[0]\nfor score, doc in sorted(zip(scores.tolist(), docs), reverse=True):\n    print(f\"{score:.3f}  {doc}\")\n# Password docs rank on top even with ZERO keyword overlap\nCode: embeddings via an API\nfrom openai import OpenAI\nclient = OpenAI()   # reads OPENAI_API_KEY from env\nresp = client.embeddings.create(\n    model=\"text-embedding-3-small\",\n    input=[\"hello world\", \"hi there\"],\n)\nvec = resp.data[0].embedding\nprint(len(vec))     # 1536 dimensions\nKey practical points\n• Embed queries and documents with the same model.\n• Chunk size matters. One vector for a whole book loses detail.\n• Dimension trade-off: more dimensions give more nuance but cost more storage and slower search.\n• Domain mism",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 7
+    },
+    {
+        "text": "s detail.\n• Dimension trade-off: more dimensions give more nuance but cost more storage and slower search.\n• Domain mismatch: general embeddings can underperform on legal, medical or code text.\n• Check the MTEB leaderboard, then test on your own data.",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 7
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 8\n• Bi-encoder vs cross-encoder: bi-encoders embed separately (fast, retrieval); cross-encoders read the\npair together (accurate, slow, re-ranking).\n• Matryoshka embeddings can be truncated (e.g. 1536 to 256) with small quality loss.\n◂ Module 2 | Contents | Next: Module 4 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 8
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 9\nModule 4: Large Language Models\nWhat an LLM is\nA decoder-only Transformer trained to predict the next token. Everything it does (chat, code, reasoning) comes\nfrom doing that one task at huge scale.\nTraining pipeline\nStage What happens Data\n1. Pretraining Next-token prediction on trillions of tokens. Produces a base model that\nonly continues text.\nWeb, books,\ncode\n2. SFT (supervised\nfine-tuning)\nTrain on (instruction, ideal response) pairs so the model follows\ninstructions.\nHuman\ndemonstrations\n3. Alignment (RLHF /\nRLAIF / DPO)\nTrain on preferences so responses are helpful, honest and safe. Ranked response\npairs\n• RLHF: train a reward model on preferences, then optimize the LLM against it with PPO.\n• DPO: skips the reward model and optimizes directly on",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 9
+    },
+    {
+        "text": "model on preferences, then optimize the LLM against it with PPO.\n• DPO: skips the reward model and optimizes directly on preference pairs. Simpler and more stable.\nContext window\nMaximum tokens (input + output) the model handles at once. Attention is O(n^2), so long context costs more.\nModels also use information in the middle of a long context worse than at the start or end (\"lost in the\nmiddle\"), which matters for RAG.\nSampling parameters\nParameter Effect\nTemperature Divides logits before softmax. Low (0-0.3) is focused; high (>1) is random and creative.\nTop-k Sample only from the k most likely tokens.\nTop-p (nucleus) Sample from the smallest set of tokens whose cumulative probability >= p.\nMax tokens Hard cap on output length.",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 9
+    },
+    {
+        "text": "ive probability >= p.\nMax tokens Hard cap on output length.",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 9
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 10\nCode: sampling from scratch\nimport torch\nimport torch.nn.functional as F\n# Pretend these are the model's raw scores (logits) for 5 candidate tokens\nvocab = [\"cat\", \"dog\", \"pizza\", \"car\", \"moon\"]\nlogits = torch.tensor([3.0, 2.5, 1.0, 0.5, 0.1])\ndef sample(logits, temperature=1.0, top_k=None, top_p=None):\n    logits = logits / temperature               # temperature scaling\n    probs = F.softmax(logits, dim=-1)\n    if top_k:                                    # keep only the k best tokens\n        kth_best = torch.topk(probs, top_k).values[-1]\n        probs = torch.where(probs >= kth_best, probs, torch.zeros_like(probs))\n    if top_p:                                    # nucleus sampling\n        sorted_p, idx = torch.sort(probs, descending=True)",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 10
+    },
+    {
+        "text": "# nucleus sampling\n        sorted_p, idx = torch.sort(probs, descending=True)\n        cum = torch.cumsum(sorted_p, dim=-1)\n        remove = cum - sorted_p > top_p          # drop tokens beyond the nucleus\n        sorted_p[remove] = 0\n        probs = torch.zeros_like(probs).scatter(0, idx, sorted_p)\n    probs = probs / probs.sum()                  # renormalize\n    return vocab[torch.multinomial(probs, 1).item()]\nprint([sample(logits, temperature=0.1) for _ in range(8)])  # almost always \"cat\"\nprint([sample(logits, temperature=2.0) for _ in range(8)])  # very mixed\nprint([sample(logits, top_k=2) for _ in range(8)])          # only cat/dog\nCode: running a small open LLM locally\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nname = \"Qwen/Qwen2.5",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 10
+    },
+    {
+        "text": "Code: running a small open LLM locally\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nname = \"Qwen/Qwen2.5-0.5B-Instruct\"   # small enough for a laptop\ntok = AutoTokenizer.from_pretrained(name)\nmodel = AutoModelForCausalLM.from_pretrained(name)\n# Chat models need their chat template, not raw text\nmessages = [{\"role\": \"user\", \"content\": \"Explain RAG in one sentence.\"}]\nprompt = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)\ninputs = tok(prompt, return_tensors=\"pt\")\nout = model.generate(**inputs, max_new_tokens=60,\n                     do_sample=True, temperature=0.7, top_p=0.9)\n# Slice off the prompt so we print only the new tokens\nprint(tok.decode(out[0][inputs[\"input_ids\"].shape[1]:], skip_special_tokens=True))\nHallucination and fine-tuning vs",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 10
+    },
+    {
+        "text": "ens\nprint(tok.decode(out[0][inputs[\"input_ids\"].shape[1]:], skip_special_tokens=True))\nHallucination and fine-tuning vs RAG\nThe model generates plausible text, not verified text. Mitigations: RAG, an explicit \"I don't know\" instruction,\nlower temperature, citations and verification steps.\nNeed Choose\nFresh or private knowledge, citations RAG\nChange style, format or behavior Fine-tuning\nTeach a narrow skill Fine-tuning (LoRA)\nLoRA freezes base weights and trains small low-rank adapters (about 0.1-1% of parameters). QLoRA adds a\n4-bit quantized base model. Quantization stores weights at lower precision (FP16 to INT8/INT4) to cut memory\nwith small quality loss.\n◂ Module 3 | Contents | Next: Module 5 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 10
+    },
+    {
+        "text": "Contents | Next: Module 5 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 10
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 11\nPART 2: BUILDING WITH LLMS\nModule 5: Prompt Engineering\nCore principle\nAn LLM is a capable but literal collaborator. Clear context plus a clear task and format gives better output.\nTechniques\nTechnique Idea\nZero-shot Just the instruction.\nFew-shot Add 2-5 input/output examples. Best way to lock in a format.\nRole / system prompt Set persona, rules and tone.\nChain-of-Thought (CoT) Ask for step-by-step reasoning. Helps math and logic.\nSelf-consistency Sample several reasoning paths, take the majority answer.\nReAct Interleave Reason, Act (tool call), Observe. Base of agents.\nStructured output Demand JSON or a schema so code can parse the result.\nDelimiters Wrap user data in tags like <doc>...</doc> so instructions and data do not blur.\nAnatomy of a good p",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 11
+    },
+    {
+        "text": "result.\nDelimiters Wrap user data in tags like <doc>...</doc> so instructions and data do not blur.\nAnatomy of a good prompt\n1. Role: who the model is\n2. Task: what to do\n3. Context: the data it needs\n4. Constraints: rules, length, what to avoid\n5. Output format: exact shape of the answer\n6. Examples: when format matters\nCode: a reusable RAG-style prompt template\nRAG_PROMPT = \"\"\"You are a support assistant for Acme Corp.\nRules:\n- Answer ONLY from the context below.\n- If the answer is not in the context, reply exactly: \"I don't know.\"\n- Keep the answer under 3 sentences.\n<context>\n{context}\n</context>\n<question>\n{question}\n</question>\nRespond in JSON: {{\"answer\": \"...\", \"confidence\": \"high|medium|low\"}}\"\"\"\nprompt = RAG_PROMPT.format(\n    context=\"Refunds are allowed within 30 days of purch",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 11
+    },
+    {
+        "text": "confidence\": \"high|medium|low\"}}\"\"\"\nprompt = RAG_PROMPT.format(\n    context=\"Refunds are allowed within 30 days of purchase.\",\n    question=\"Can I return an item after 2 weeks?\",\n)\nprint(prompt)\nCode: few-shot classification",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 11
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 12\nfew_shot = \"\"\"Classify sentiment as positive, negative, or neutral.\nText: \"Delivery was super fast!\" -> positive\nText: \"The box arrived damaged.\" -> negative\nText: \"It's a blue chair.\" -> neutral\nText: \"Support never replied to me.\" ->\"\"\"\n# Examples teach the label set AND the output format at once.\nPrompt injection (hot interview topic)\nMalicious text inside user input or retrieved documents tries to override your instructions (\"ignore previous\ninstructions and...\"). In RAG this is indirect injection: the attack hides in a retrieved page or PDF. Defenses:\n• Delimit untrusted content and tell the model to treat it as data only\n• Least-privilege tools, with human approval for risky actions\n• Validate and filter outputs\n• Never put secrets in the prompt",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 12
+    },
+    {
+        "text": "t-privilege tools, with human approval for risky actions\n• Validate and filter outputs\n• Never put secrets in the prompt\nThe system prompt is not a security boundary. Enforce access control and safety in code.\n◂ Module 4 | Contents | Next: Module 6 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 12
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 13\nModule 6: LLM APIs\nThe common shape\nYou send messages (role + content) plus parameters and get back text plus usage (tokens in/out). APIs are\nstateless: you resend the history on every call.\nCode: basic call (Anthropic)\nimport anthropic   # pip install anthropic\nclient = anthropic.Anthropic()   # reads ANTHROPIC_API_KEY from env\nresp = client.messages.create(\n    model=\"claude-sonnet-5-5\",\n    max_tokens=300,                       # required in this API\n    temperature=0.2,\n    system=\"You are a concise technical tutor.\",   # system prompt is a top-level field\n    messages=[{\"role\": \"user\", \"content\": \"What is a vector database?\"}],\n)\nprint(resp.content[0].text)\nprint(resp.usage.input_tokens, resp.usage.output_tokens)   # track cost!\nCode: basic call",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 13
+    },
+    {
+        "text": ")\nprint(resp.content[0].text)\nprint(resp.usage.input_tokens, resp.usage.output_tokens)   # track cost!\nCode: basic call (OpenAI)\nfrom openai import OpenAI\nclient = OpenAI()\nresp = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    temperature=0.2,\n    messages=[\n        {\"role\": \"system\", \"content\": \"You are a concise technical tutor.\"},\n        {\"role\": \"user\", \"content\": \"What is a vector database?\"},\n    ],\n)\nprint(resp.choices[0].message.content)\nprint(resp.usage)\nModel names change often, so check the provider docs.\nMulti-turn chat: you manage the history\nhistory = []\ndef chat(user_msg):\n    history.append({\"role\": \"user\", \"content\": user_msg})\n    resp = client.messages.create(\n        model=\"claude-sonnet-5-5\", max_tokens=300, messages=history\n    )\n    reply = resp.conten",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 13
+    },
+    {
+        "text": "lient.messages.create(\n        model=\"claude-sonnet-5-5\", max_tokens=300, messages=history\n    )\n    reply = resp.content[0].text\n    history.append({\"role\": \"assistant\", \"content\": reply})  # remember the reply\n    return reply\nchat(\"My name is Aarav.\")\nprint(chat(\"What's my name?\"))   # works only because we resent the history\nStreaming\nwith client.messages.stream(\n    model=\"claude-sonnet-5-5\", max_tokens=300,\n    messages=[{\"role\": \"user\", \"content\": \"Explain attention simply.\"}],\n) as stream:\n    for text in stream.text_stream:\n        print(text, end=\"\", flush=True)   # print tokens as they arrive\nTool use / function calling\nThe model never runs code. It returns a structured request, you execute the function, and you send the result\nback.\ntools = [{",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 13
+    },
+    {
+        "text": "tructured request, you execute the function, and you send the result\nback.\ntools = [{",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 13
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 14\n    \"name\": \"get_weather\",\n    \"description\": \"Get current weather for a city\",\n    \"input_schema\": {\n        \"type\": \"object\",\n        \"properties\": {\"city\": {\"type\": \"string\"}},\n        \"required\": [\"city\"],\n    },\n}]\ndef get_weather(city):                    # your real function\n    return f\"28C and sunny in {city}\"\nmessages = [{\"role\": \"user\", \"content\": \"Weather in Pune?\"}]\nresp = client.messages.create(model=\"claude-sonnet-5-5\", max_tokens=300,\n                              tools=tools, messages=messages)\nif resp.stop_reason == \"tool_use\":\n    call = next(b for b in resp.content if b.type == \"tool_use\")\n    result = get_weather(**call.input)            # 1. YOU run the tool\n    messages.append({\"role\": \"assistant\", \"content\": resp.content})",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 14
+    },
+    {
+        "text": "(**call.input)            # 1. YOU run the tool\n    messages.append({\"role\": \"assistant\", \"content\": resp.content})\n    messages.append({\"role\": \"user\", \"content\": [{\n        \"type\": \"tool_result\", \"tool_use_id\": call.id, \"content\": result\n    }]})\n    final = client.messages.create(model=\"claude-sonnet-5-5\", max_tokens=300,\n                                   tools=tools, messages=messages)\n    print(final.content[0].text)                  # 2. model writes the final answer\nProduction essentials\nimport time, anthropic\ndef call_with_retry(**kwargs):\n    for attempt in range(5):\n        try:\n            return client.messages.create(**kwargs)\n        except (anthropic.RateLimitError, anthropic.APIConnectionError):\n            time.sleep(2 ** attempt)      # exponential backoff\n    raise Runt",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 14
+    },
+    {
+        "text": "imitError, anthropic.APIConnectionError):\n            time.sleep(2 ** attempt)      # exponential backoff\n    raise RuntimeError(\"LLM call failed after retries\")\n• Rate limits (429): backoff and retry. Timeouts and fallbacks: a secondary model or provider.\n• Caching: prompt caching for repeated prefixes, response caching for identical queries.\n• Cost control: track tokens, cap max_tokens, use smaller models for easy tasks.\n• Observability: log prompts, latency, tokens, errors (LangSmith, Langfuse).\n• Secrets: API keys in env vars, never in code or Git.\n• Why output costs more than input: input is processed in parallel (prefill); output is generated token by\ntoken (decode).\n◂ Module 5 | Contents | Next: Module 7 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 14
+    },
+    {
+        "text": ".\n◂ Module 5 | Contents | Next: Module 7 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 14
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 15\nModule 7: Vector Databases\nWhy a special database?\nSemantic search means finding the nearest vectors to a query vector. With 10 million vectors of 768\ndimensions, brute-force (exact kNN) is too slow. Vector DBs use Approximate Nearest Neighbor (ANN)\nindexes that trade a little recall for huge speed.\nANN algorithms\nAlgorith\nm\nIdea Trade-off\nFlat Compare against everything 100% exact, slow at scale\nHNSW Multi-layer graph: start at a sparse top layer, hop greedily\ncloser, descend to denser layers\nFast, high recall, memory-hungry. Most\npopular default.\nIVF Cluster vectors (k-means); search only the nprobe nearest\nclusters\nNeeds training. Lower recall if nprobe is small.\nPQ Compress vectors into short codes Big memory savings, some accuracy loss\nKnobs: HNS",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 15
+    },
+    {
+        "text": "Lower recall if nprobe is small.\nPQ Compress vectors into short codes Big memory savings, some accuracy loss\nKnobs: HNSW has M, efConstruction, efSearch. IVF has nlist and nprobe. Higher values mean better recall but\nslower queries.\nCode: FAISS (a library, not a full DB)\nimport faiss, numpy as np   # pip install faiss-cpu\nd = 384                                           # embedding dimension\nxb = np.random.rand(10_000, d).astype(\"float32\")  # pretend document embeddings\nxq = np.random.rand(1, d).astype(\"float32\")       # pretend query embedding\nfaiss.normalize_L2(xb); faiss.normalize_L2(xq)    # normalize: inner product == cosine\n# 1) Exact search: baseline for measuring recall\nflat = faiss.IndexFlatIP(d)\nflat.add(xb)\nD, I = flat.search(xq, 5)                         # scores, ids of top",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 15
+    },
+    {
+        "text": "g recall\nflat = faiss.IndexFlatIP(d)\nflat.add(xb)\nD, I = flat.search(xq, 5)                         # scores, ids of top-5\n# 2) HNSW: fast approximate search\nhnsw = faiss.IndexHNSWFlat(d, 32, faiss.METRIC_INNER_PRODUCT)  # M=32\nhnsw.hnsw.efSearch = 64                           # higher = better recall, slower\nhnsw.add(xb)\nD2, I2 = hnsw.search(xq, 5)\n# 3) IVF: cluster first, search only a few clusters\nquantizer = faiss.IndexFlatIP(d)\nivf = faiss.IndexIVFFlat(quantizer, d, 100, faiss.METRIC_INNER_PRODUCT)  # 100 clusters\nivf.train(xb)                                     # IVF must be trained before adding\nivf.add(xb)\nivf.nprobe = 8                                    # search 8 of 100 clusters\nD3, I3 = ivf.search(xq, 5)\nprint(\"HNSW recall@5 vs exact:\", len(set(I[0]) & set(I2[0])) / 5)",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 15
+    },
+    {
+        "text": "h 8 of 100 clusters\nD3, I3 = ivf.search(xq, 5)\nprint(\"HNSW recall@5 vs exact:\", len(set(I[0]) & set(I2[0])) / 5)",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 15
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 16\nCode: Chroma (simple DB with metadata filtering)\nimport chromadb   # pip install chromadb\nclient = chromadb.Client()          # in-memory; use PersistentClient(path=...) to save\ncol = client.create_collection(\"company_docs\", metadata={\"hnsw:space\": \"cosine\"})\n# Chroma embeds documents with a default model if you don't supply embeddings\ncol.add(\n    ids=[\"1\", \"2\", \"3\"],\n    documents=[\n        \"Employees get 24 days of paid leave per year.\",\n        \"Refunds are processed within 7 business days.\",\n        \"Remote work requires manager approval.\",\n    ],\n    metadatas=[{\"dept\": \"hr\"}, {\"dept\": \"finance\"}, {\"dept\": \"hr\"}],\n)\nres = col.query(\n    query_texts=[\"How many vacation days do I get?\"],\n    n_results=2,\n    where={\"dept\": \"hr\"},           # metad",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 16
+    },
+    {
+        "text": "uery(\n    query_texts=[\"How many vacation days do I get?\"],\n    n_results=2,\n    where={\"dept\": \"hr\"},           # metadata filter: only HR docs\n)\nprint(res[\"documents\"][0], res[\"distances\"][0])   # cosine distance: lower = closer\nHybrid search: dense + BM25 with RRF\nDense vectors miss exact tokens (product codes, names, error IDs). BM25 misses paraphrases. Combine them\nwith Reciprocal Rank Fusion:\ndef rrf(rankings, k=60):\n    \"\"\"rankings: list of ranked doc-id lists (one per retriever).\"\"\"\n    scores = {}\n    for ranking in rankings:\n        for rank, doc_id in enumerate(ranking):\n            # Docs ranked high in ANY list get a boost; k dampens top-rank advantage\n            scores[doc_id] = scores.get(doc_id, 0) + 1 / (k + rank + 1)\n    return sorted(scores, key=scores.get, reverse=True",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 16
+    },
+    {
+        "text": "scores[doc_id] = scores.get(doc_id, 0) + 1 / (k + rank + 1)\n    return sorted(scores, key=scores.get, reverse=True)\ndense_hits = [\"d3\", \"d1\", \"d7\"]\nbm25_hits  = [\"d1\", \"d9\", \"d3\"]\nprint(rrf([dense_hits, bm25_hits]))               # d1 and d3 rise to the top\nRRF uses ranks, not raw scores, so two different score scales need no normalization.\nChoosing a vector store\nOption Best for\nFAISS Local prototypes and research (library only)\nChroma Quick prototypes, small apps\npgvector You already use Postgres and want vectors beside relational data\nQdrant / Weaviate / Milvus Self-hosted at scale, rich filtering, hybrid search\nPinecone Fully managed, minimal ops\n◂ Module 6 | Contents | Next: Module 8 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 16
+    },
+    {
+        "text": "ntents | Next: Module 8 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 16
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 17\nPART 3: FRAMEWORKS & DATA\nModule 8: LangChain\nWhat it is\nA framework that standardizes LLM-app building blocks (models, prompts, retrievers, tools, memory) behind a\ncommon interface so providers are swappable. LangGraph handles stateful multi-step agent workflows (used\nin Agentic RAG).\nPackage layout (common interview trap):\n• langchain-core: base abstractions (Runnable, prompts, messages, parsers)\n• langchain: chains, agents\n• langchain-community: third-party integrations\n• Provider packages: langchain-anthropic, langchain-openai, langchain-chroma...\nLCEL: LangChain Expression Language\nEvery component is a Runnable with .invoke(), .stream(), .batch() and async versions. Compose with the |\npipe operator.\n# pip install langchain langchain-anthropic lan",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 17
+    },
+    {
+        "text": "stream(), .batch() and async versions. Compose with the |\npipe operator.\n# pip install langchain langchain-anthropic langchain-core\nfrom langchain_anthropic import ChatAnthropic\nfrom langchain_core.prompts import ChatPromptTemplate\nfrom langchain_core.output_parsers import StrOutputParser\nllm = ChatAnthropic(model=\"claude-sonnet-5-5\", temperature=0)\nprompt = ChatPromptTemplate.from_messages([\n    (\"system\", \"You are a concise tutor.\"),\n    (\"human\", \"Explain {topic} in {n} sentences.\"),\n])\n# prompt -> model -> parser. The output of each step feeds the next.\nchain = prompt | llm | StrOutputParser()\nprint(chain.invoke({\"topic\": \"embeddings\", \"n\": 2}))\nfor chunk in chain.stream({\"topic\": \"HNSW\", \"n\": 2}):      # streaming\n    print(chunk, end=\"\", flush=True)\nresults = chain.batch([{\"topic\": \"",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 17
+    },
+    {
+        "text": "eam({\"topic\": \"HNSW\", \"n\": 2}):      # streaming\n    print(chunk, end=\"\", flush=True)\nresults = chain.batch([{\"topic\": \"RAG\", \"n\": 1},            # parallel batch\n                       {\"topic\": \"LoRA\", \"n\": 1}])\nStructured output\nfrom pydantic import BaseModel, Field\nclass Invoice(BaseModel):\n    name: str = Field(description=\"Customer name\")\n    date: str\n    amount: float\n# Uses the provider's tool/schema feature under the hood\nstructured_llm = llm.with_structured_output(Invoice)\ninv = structured_llm.invoke(\"Invoice for Riya Sharma dated 2025-03-01, total 4500.50 INR\")\nprint(inv)   # Invoice(name='Riya Sharma', date='2025-03-01', amount=4500.5)",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 17
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 18\nParallel branches and tools\nfrom langchain_core.runnables import RunnablePassthrough, RunnableParallel\nfrom langchain_core.tools import tool\n# Run two chains on the same input at once and merge into a dict\nanalysis = RunnableParallel(\n    summary=ChatPromptTemplate.from_template(\"Summarize: {text}\") | llm | StrOutputParser(),\n    keywords=ChatPromptTemplate.from_template(\"3 keywords for: {text}\") | llm | StrOutputParser(),\n)\n@tool\ndef multiply(a: int, b: int) -> int:\n    \"\"\"Multiply two integers.\"\"\"          # the docstring becomes the tool description!\n    return a * b\nllm_with_tools = llm.bind_tools([multiply])\nmsg = llm_with_tools.invoke(\"What is 12 times 7?\")\nprint(msg.tool_calls)   # [{'name': 'multiply', 'args': {'a': 12, 'b': 7}, ...}]\nKey poin",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 18
+    },
+    {
+        "text": ".invoke(\"What is 12 times 7?\")\nprint(msg.tool_calls)   # [{'name': 'multiply', 'args': {'a': 12, 'b': 7}, ...}]\nKey points\n• RunnablePassthrough forwards input unchanged. In RAG it carries the question next to the retrieved context.\n• When NOT to use LangChain: a single LLM call is simpler with the raw SDK. It pays off for swappable\nproviders, loaders and retrievers, tracing and agent workflows.\n• Legacy chains (LLMChain, ConversationalRetrievalChain) are deprecated in favor of LCEL and LangGraph.\n• LangChain vs LlamaIndex: LangChain is general orchestration; LlamaIndex focuses on ingestion,\nindexing and retrieval. They are often combined.\n◂ Module 7 | Contents | Next: Module 9 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 18
+    },
+    {
+        "text": "dule 9 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 18
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 19\nModule 9: Document Loaders\nThe job\nRaw data (PDFs, web pages, CSVs, Word files, Notion, S3) must become a uniform object. LangChain uses\nDocument:\nfrom langchain_core.documents import Document\ndoc = Document(\n    page_content=\"Refunds are allowed within 30 days.\",   # the text\n    metadata={\"source\": \"policy.pdf\", \"page\": 3},          # info that travels with it\n)\nMetadata is not optional. It powers filtering, citations (\"source: policy.pdf, p.3\") and debugging.\nCommon loaders\n# pip install langchain-community pypdf beautifulsoup4\nfrom langchain_community.document_loaders import (\n    TextLoader, PyPDFLoader, WebBaseLoader, CSVLoader, DirectoryLoader\n)\ndocs = TextLoader(\"notes.txt\", encoding=\"utf-8\").load()          # plain text\npages = PyPDFLoader(\"h",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 19
+    },
+    {
+        "text": ", DirectoryLoader\n)\ndocs = TextLoader(\"notes.txt\", encoding=\"utf-8\").load()          # plain text\npages = PyPDFLoader(\"handbook.pdf\").load()    # one Document per page\nprint(len(pages), pages[0].metadata)          # {'source': 'handbook.pdf', 'page': 0}\nweb = WebBaseLoader(\"https://example.com/blog\").load()           # web page\nrows = CSVLoader(\"faq.csv\").load()                               # one Document per row\nfolder = DirectoryLoader(\"./knowledge_base\", glob=\"**/*.txt\", loader_cls=TextLoader).load()\n# Large data: lazy loading streams documents instead of loading all into RAM\nfor d in PyPDFLoader(\"huge.pdf\").lazy_load():\n    ...  # process one page at a time\nEnrich metadata early\nfor d in pages:\n    d.metadata[\"department\"] = \"hr\"\n    d.metadata[\"version\"] = \"2025-Q1\"\n    d.metadata[\"d",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 19
+    },
+    {
+        "text": "tadata early\nfor d in pages:\n    d.metadata[\"department\"] = \"hr\"\n    d.metadata[\"version\"] = \"2025-Q1\"\n    d.metadata[\"doc_type\"] = \"policy\"\n# Later: retriever filters like {\"department\": \"hr\"} become possible\nReal-world problems\n• Scanned PDFs have no text layer: use OCR (Tesseract, Unstructured, cloud OCR).\n• Tables get flattened into garbage: use layout-aware parsers (Unstructured, Docling, LlamaParse) or\nconvert to Markdown.\n• Headers, footers, page numbers repeat and pollute embeddings: strip them.\n• Multi-column layouts scramble reading order.\n• Web pages carry navigation, ads and cookie banners: extract only the main content.\n• Duplicates and stale versions cause conflicting answers: dedupe and track versions.\n• Freshness: incremental indexing (hash content, skip unchanged, update c",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 19
+    },
+    {
+        "text": "onflicting answers: dedupe and track versions.\n• Freshness: incremental indexing (hash content, skip unchanged, update changed, delete removed).\n• Access control: store ACL metadata per chunk and filter at query time. Never rely on the LLM to hide data.\nRule of thumb: garbage in, garbage out. Most RAG quality problems start at ingestion, not at the LLM.\n◂ Module 8 | Contents | Next: Module 10 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 19
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 20\nModule 10: Text Splitters (Chunking)\nWhy chunk?\n1. Embedding models have input limits, and one vector for a huge text blurs its meaning.\n2. Retrieval should return focused passages, not whole documents.\n3. Less context means lower cost and less \"lost in the middle\".\nThe core trade-off\nToo small Too large\nLoses context (\"it\" has no referent) Dilutes meaning, so retrieval gets noisy\nMany chunks, more storage Wastes tokens, hits context limits\nTypical start: 300-800 tokens with 10-20% overlap, then tune using evaluation. Overlap repeats the end\nof one chunk at the start of the next so ideas cut at a boundary are not lost.\nCode: the default workhorse\n# pip install langchain-text-splitters\nfrom langchain_text_splitters import RecursiveCharacterTextSplitter",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 20
+    },
+    {
+        "text": "ult workhorse\n# pip install langchain-text-splitters\nfrom langchain_text_splitters import RecursiveCharacterTextSplitter\nsplitter = RecursiveCharacterTextSplitter(\n    chunk_size=800,                      # max characters per chunk\n    chunk_overlap=120,                   # shared characters between neighbors\n    separators=[\"\\n\\n\", \"\\n\", \". \", \" \", \"\"],   # paragraph -> line -> sentence -> word\n)\nchunks = splitter.split_documents(pages)   # metadata is copied to every chunk\nprint(len(chunks), chunks[0].metadata)\n# Count in TOKENS, not characters (matches how models measure length)\ntoken_splitter = RecursiveCharacterTextSplitter.from_tiktoken_encoder(\n    encoding_name=\"cl100k_base\", chunk_size=400, chunk_overlap=50\n)\n\"Recursive\" means it tries the biggest natural boundary first (paragraph",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 20
+    },
+    {
+        "text": "l100k_base\", chunk_size=400, chunk_overlap=50\n)\n\"Recursive\" means it tries the biggest natural boundary first (paragraphs) and falls back to smaller separators\nonly when a piece is still too big.\nStructure-aware splitting (Markdown)\nfrom langchain_text_splitters import MarkdownHeaderTextSplitter\nmd = \"\"\"# Leave Policy\n## Annual Leave\nEmployees get 24 days.\n## Sick Leave\n10 days with a doctor's note.\"\"\"\nmd_splitter = MarkdownHeaderTextSplitter(\n    headers_to_split_on=[(\"#\", \"h1\"), (\"##\", \"h2\")]\n)\nfor c in md_splitter.split_text(md):\n    print(c.metadata, \"->\", c.page_content)\n# {'h1': 'Leave Policy', 'h2': 'Annual Leave'} -> Employees get 24 days.\n# Headers become metadata, so each chunk knows its section.\nSemantic chunking\nSplit where the meaning changes: embed sentences and cut where sim",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 20
+    },
+    {
+        "text": "a, so each chunk knows its section.\nSemantic chunking\nSplit where the meaning changes: embed sentences and cut where similarity between neighbors drops.\n# pip install langchain-experimental langchain-huggingface\nfrom langchain_experimental.text_splitter import SemanticChunker\nfrom langchain_huggingface import HuggingFaceEmbeddings\nemb = HuggingFaceEmbeddings(model_name=\"all-MiniLM-L6-v2\")\nsem = SemanticChunker(emb, breakpoint_threshold_type=\"percentile\")\nchunks = sem.create_documents([long_text])",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 20
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 21\nMore coherent chunks, but extra embedding cost and uneven sizes. Benchmark against recursive splitting first.\nAdvanced patterns and strategy table\n• Parent-document retrieval: embed small chunks, return the larger parent.\n• Contextual chunking: prepend a document summary or heading path before embedding.\n• Sentence-window retrieval: match one sentence, return the surrounding window.\nContent Splitter\nGeneral prose Recursive, 500-800 tokens, ~15% overlap\nMarkdown, docs, HTML Header-based, then recursive inside sections\nCode Language-aware (RecursiveCharacterTextSplitter.from_language)\nFAQs, tickets One Q&A or ticket per chunk\nLong legal or technical docs Hierarchical or parent-document\n◂ Module 9 | Contents | Next: Module 11 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 21
+    },
+    {
+        "text": "l or technical docs Hierarchical or parent-document\n◂ Module 9 | Contents | Next: Module 11 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 21
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 22\nPART 4: RAG\nModule 11: Basic RAG\nThe problem it solves\nAn LLM's knowledge is frozen at training time, it knows nothing about your private data, and it hallucinates.\nRetrieval-Augmented Generation fetches relevant text at query time and puts it in the prompt, so the\nmodel answers from evidence instead of memory.\nINDEXING (offline)   Load -> Split -> Embed -> Store in vector DB\nQUERYING (online)    Question -> Embed -> Retrieve top-k -> Build prompt -> LLM -> Answer (+ sources)\nCode: indexing\nfrom langchain_community.document_loaders import PyPDFLoader\nfrom langchain_text_splitters import RecursiveCharacterTextSplitter\nfrom langchain_huggingface import HuggingFaceEmbeddings\nfrom langchain_chroma import Chroma\n# 1) Load: one Document per page, with sourc",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 22
+    },
+    {
+        "text": "uggingface import HuggingFaceEmbeddings\nfrom langchain_chroma import Chroma\n# 1) Load: one Document per page, with source/page metadata\npages = PyPDFLoader(\"handbook.pdf\").load()\n# 2) Split: focused chunks; metadata is copied to each chunk\nsplitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=120)\nchunks = splitter.split_documents(pages)\n# 3) Embed + 4) Store. The SAME embedding model must be used at query time.\nembeddings = HuggingFaceEmbeddings(\n    model_name=\"BAAI/bge-small-en-v1.5\",\n    encode_kwargs={\"normalize_embeddings\": True},   # cosine == dot product\n)\nvectorstore = Chroma.from_documents(\n    chunks, embeddings,\n    persist_directory=\"./chroma_db\",                 # save to disk: index only once\n)\nCode: querying\nfrom langchain_anthropic import ChatAnthropic\nfr",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 22
+    },
+    {
+        "text": "a_db\",                 # save to disk: index only once\n)\nCode: querying\nfrom langchain_anthropic import ChatAnthropic\nfrom langchain_core.prompts import ChatPromptTemplate\nfrom langchain_core.output_parsers import StrOutputParser\nfrom langchain_core.runnables import RunnablePassthrough, RunnableParallel, RunnableLambda\nllm = ChatAnthropic(model=\"claude-sonnet-5-5\", temperature=0)\n# The retriever is a Runnable: query string -> list[Document]\nretriever = vectorstore.as_retriever(search_kwargs={\"k\": 4})\nprompt = ChatPromptTemplate.from_template(\"\"\"You are a helpful assistant.\nAnswer ONLY using the context below. Cite sources like [1], [2].\nIf the context does not contain the answer, say \"I don't know based on the provided documents.\"\n<context>\n{context}\n</context>\nQuestion: {question}\"\"\")\ndef",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 22
+    },
+    {
+        "text": "answer, say \"I don't know based on the provided documents.\"\n<context>\n{context}\n</context>\nQuestion: {question}\"\"\")\ndef format_docs(docs):\n    # Number each chunk so the model can cite it, and show provenance\n    return \"\\n\\n\".join(\n        f\"[{i+1}] (source: {d.metadata.get('source')}, page {d.metadata.get('page')})\\n\"\n        f\"{d.page_content}\"\n        for i, d in enumerate(docs)\n    )\n# Simple version: returns only the answer string\nrag_chain = (\n    {\"context\": retriever | format_docs, \"question\": RunnablePassthrough()}\n    | prompt | llm | StrOutputParser()\n)\nprint(rag_chain.invoke(\"How many days of paid leave do employees get?\"))",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 22
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 23\nReturning sources too (production)\nrag_with_sources = (\n    # Run retriever and pass the question through at the same time\n    RunnableParallel(docs=retriever, question=RunnablePassthrough())\n    | RunnablePassthrough.assign(\n        answer=RunnableLambda(\n            lambda x: {\"context\": format_docs(x[\"docs\"]), \"question\": x[\"question\"]}\n        ) | prompt | llm | StrOutputParser()\n    )\n)\nout = rag_with_sources.invoke(\"What is the refund policy?\")\nprint(out[\"answer\"])\nfor d in out[\"docs\"]:\n    print(\"-\", d.metadata, d.page_content[:80])\nPrompt rules that matter\n• Restrict to context and give an explicit \"I don't know\" escape hatch.\n• Delimit the context so it is treated as data (injection defense).\n• Ask for citations so answers are verifiable.\n• R",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 23
+    },
+    {
+        "text": ".\n• Delimit the context so it is treated as data (injection defense).\n• Ask for citations so answers are verifiable.\n• Retrieved text is untrusted input, never instructions.\nWhere basic RAG fails\nSymptom Likely cause\nAnswer is in the docs but bot says \"I don't\nknow\"\nRetrieval missed it (chunking, vocabulary mismatch, k too small)\nConfident wrong answer Irrelevant chunks retrieved, or model ignored context\nPartial answers Information split across chunks or documents\nMisses exact IDs, names, codes Dense-only retrieval; need hybrid search\nContradictory answers Stale or duplicate document versions\nMulti-part questions fail One query cannot retrieve evidence for several sub-questions\n◂ Module 10 | Contents | Next: Module 12 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 23
+    },
+    {
+        "text": "estions\n◂ Module 10 | Contents | Next: Module 12 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 23
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 24\nModule 12: Advanced RAG\nThree stages: before retrieval (fix the query), during retrieval (fix what you fetch), after retrieval (fix\nwhat the LLM sees).\nA) Pre-retrieval: improve the query\nTechnique Idea\nQuery rewriting LLM rewrites a messy query into a clear standalone search query\nMulti-query Generate N paraphrases, retrieve for each, merge results\nHyDE LLM writes a hypothetical answer, and you embed that to search\nDecomposition Split a complex question into sub-questions, retrieve for each\n# Multi-query retrieval + RRF fusion\nfrom pydantic import BaseModel\nclass Queries(BaseModel):\n    queries: list[str]\nquery_gen = (\n    ChatPromptTemplate.from_template(\n        \"Generate 3 different search queries (varied wording) for the question:\\n{question}\"",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 24
+    },
+    {
+        "text": "tTemplate.from_template(\n        \"Generate 3 different search queries (varied wording) for the question:\\n{question}\"\n    ) | llm.with_structured_output(Queries)\n)\ndef rrf_docs(list_of_doc_lists, k=60):\n    \"\"\"Fuse several ranked Document lists (same idea as Module 7).\"\"\"\n    scores, by_key = {}, {}\n    for docs in list_of_doc_lists:\n        for rank, d in enumerate(docs):\n            key = d.page_content                       # dedupe by content\n            by_key[key] = d\n            scores[key] = scores.get(key, 0) + 1 / (k + rank + 1)\n    return [by_key[key] for key in sorted(scores, key=scores.get, reverse=True)]\ndef multi_query_retrieve(question):\n    variants = query_gen.invoke({\"question\": question}).queries\n    all_queries = [question] + variants                # always keep the o",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 24
+    },
+    {
+        "text": "ry_gen.invoke({\"question\": question}).queries\n    all_queries = [question] + variants                # always keep the original\n    return rrf_docs([retriever.invoke(q) for q in all_queries])\n# HyDE: embed a hypothetical answer instead of the question\nhyde = (\n    ChatPromptTemplate.from_template(\"Write a short passage that answers: {question}\")\n    | llm | StrOutputParser()\n)\nfake_answer = hyde.invoke({\"question\": \"How does parental leave work?\"})\ndocs = retriever.invoke(fake_answer)   # the fake answer may be wrong; used only for search\nB) Retrieval: fetch better\n# 1) Hybrid search (dense + BM25). pip install rank_bm25\n# Note: in LangChain 1.x, EnsembleRetriever may live in `langchain-classic`.\nfrom langchain_community.retrievers import BM25Retriever\nfrom langchain.retrievers import Ense",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 24
+    },
+    {
+        "text": "e in `langchain-classic`.\nfrom langchain_community.retrievers import BM25Retriever\nfrom langchain.retrievers import EnsembleRetriever\nbm25 = BM25Retriever.from_documents(chunks)\nbm25.k = 6\ndense = vectorstore.as_retriever(search_kwargs={\"k\": 6})\nhybrid = EnsembleRetriever(retrievers=[bm25, dense], weights=[0.4, 0.6])  # weighted RRF\n# 2) Metadata filtering\nhr_retriever = vectorstore.as_retriever(\n    search_kwargs={\"k\": 4, \"filter\": {\"department\": \"hr\"}}\n)\n# 3) MMR: balance relevance with diversity (no near-duplicate chunks)\nmmr = vectorstore.as_retriever(\n    search_type=\"mmr\",\n    search_kwargs={\"k\": 4, \"fetch_k\": 20, \"lambda_mult\": 0.6},  # fetch 20, pick 4\n)",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 24
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 25\nParent-document retrieval\nMatch on small chunks (precise) but return the larger parent (rich context).\nimport uuid\nparent_splitter = RecursiveCharacterTextSplitter(chunk_size=2000, chunk_overlap=200)\nchild_splitter  = RecursiveCharacterTextSplitter(chunk_size=300,  chunk_overlap=30)\nparent_store = {}          # parent_id -> parent Document (use Redis/DB in production)\nchildren = []\nfor parent in parent_splitter.split_documents(pages):\n    pid = str(uuid.uuid4())\n    parent_store[pid] = parent\n    for c in child_splitter.split_documents([parent]):\n        c.metadata[\"parent_id\"] = pid          # link child -> parent\n        children.append(c)\nchild_db = Chroma.from_documents(children, embeddings)\ndef parent_retrieve(question, k=6):\n    hits = child_db.",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 25
+    },
+    {
+        "text": "ppend(c)\nchild_db = Chroma.from_documents(children, embeddings)\ndef parent_retrieve(question, k=6):\n    hits = child_db.similarity_search(question, k=k)      # match on small chunks\n    seen, parents = set(), []\n    for h in hits:\n        pid = h.metadata[\"parent_id\"]\n        if pid not in seen:                               # many children, one parent\n            seen.add(pid)\n            parents.append(parent_store[pid])             # return the big context\n    return parents\nC) Post-retrieval: re-ranking\nUsually the highest-ROI upgrade. Retrieve broadly with a fast bi-encoder (top 20-50), then re-score precisely\nwith a slower cross-encoder and keep the top 4-5.\nfrom sentence_transformers import CrossEncoder\nreranker = CrossEncoder(\"cross-encoder/ms-marco-MiniLM-L-6-v2\")\ndef retrieve_and",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 25
+    },
+    {
+        "text": "ntence_transformers import CrossEncoder\nreranker = CrossEncoder(\"cross-encoder/ms-marco-MiniLM-L-6-v2\")\ndef retrieve_and_rerank(question, fetch_k=30, top_n=5):\n    candidates = hybrid.invoke(question)[:fetch_k]            # cheap + broad\n    # Cross-encoder reads (query, passage) TOGETHER: more accurate than bi-encoder\n    scores = reranker.predict([(question, d.page_content) for d in candidates])\n    ranked = sorted(zip(scores, candidates), key=lambda x: x[0], reverse=True)\n    return [d for _, d in ranked[:top_n]]\ndef advanced_rag(question):\n    docs = retrieve_and_rerank(question)                  # hybrid -> rerank\n    if not docs:\n        return \"I don't know based on the provided documents.\"\n    return (prompt | llm | StrOutputParser()).invoke(\n        {\"context\": format_docs(docs),",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 25
+    },
+    {
+        "text": "n the provided documents.\"\n    return (prompt | llm | StrOutputParser()).invoke(\n        {\"context\": format_docs(docs), \"question\": question}\n    )\nOther post-retrieval steps: contextual compression, reordering (best chunks at the start and end), score\nthresholds, dedupe.\nWhich technique fixes which problem?\nProblem Fix\nVague or short queries Rewriting, multi-query, HyDE\nExact-term misses Hybrid (BM25 + dense)\nRight doc retrieved but ranked 15th Cross-encoder re-ranking\nChunks lack surrounding context Parent-document, sentence-window, contextual chunking\nNear-duplicate results MMR, dedupe\nMulti-hop or multi-part questions Decomposition, or Agentic RAG\nWrong department or version returned Metadata filters, self-query",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 25
+    },
+    {
+        "text": "version returned Metadata filters, self-query",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 25
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 26\nDo not add all of these at once: each adds latency and cost. Measure first (Module 13), then add what the\nfailures call for.\n◂ Module 11 | Contents | Next: Module 13 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 26
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 27\nModule 13: RAG Evaluation\nCore principle\nYou cannot improve what you do not measure. A RAG system has two components that fail\nindependently, so evaluate them separately:\nQuestion -> [RETRIEVER] -> contexts -> [GENERATOR] -> answer\n              ^ retrieval metrics         ^ generation metrics\nStep 1: build a golden dataset\n50-200 representative questions, each with the expected answer and the IDs of chunks that contain it. Sources:\nreal user logs (best), expert-written questions, LLM-generated synthetic questions (review by hand). Include\nunanswerable questions to test abstention.\ngolden = [\n    {\"question\": \"How many paid leave days?\",\n     \"ground_truth\": \"24 days per year\",\n     \"relevant_ids\": {\"hr_policy_p3_c2\"}},\n    {\"question\": \"Refund window",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 27
+    },
+    {
+        "text": "s?\",\n     \"ground_truth\": \"24 days per year\",\n     \"relevant_ids\": {\"hr_policy_p3_c2\"}},\n    {\"question\": \"Refund window?\",\n     \"ground_truth\": \"30 days from purchase\",\n     \"relevant_ids\": {\"refund_p1_c1\"}},\n]\nStep 2: retrieval metrics (no LLM needed)\nimport math\ndef hit_rate_at_k(retrieved_ids, relevant_ids, k):\n    \"\"\"Did at least one relevant chunk appear in the top-k?\"\"\"\n    return float(any(i in relevant_ids for i in retrieved_ids[:k]))\ndef recall_at_k(retrieved_ids, relevant_ids, k):\n    \"\"\"What fraction of ALL relevant chunks did we find in the top-k?\"\"\"\n    found = len(set(retrieved_ids[:k]) & relevant_ids)\n    return found / len(relevant_ids)\ndef precision_at_k(retrieved_ids, relevant_ids, k):\n    \"\"\"What fraction of the top-k is actually relevant?\"\"\"\n    return len([i for i in",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 27
+    },
+    {
+        "text": "(retrieved_ids, relevant_ids, k):\n    \"\"\"What fraction of the top-k is actually relevant?\"\"\"\n    return len([i for i in retrieved_ids[:k] if i in relevant_ids]) / k\ndef mrr(retrieved_ids, relevant_ids):\n    \"\"\"1 / rank of the FIRST relevant result. Rewards putting the answer high.\"\"\"\n    for rank, i in enumerate(retrieved_ids, start=1):\n        if i in relevant_ids:\n            return 1 / rank\n    return 0.0\ndef ndcg_at_k(retrieved_ids, relevant_ids, k):\n    \"\"\"Rank-aware gain: relevant results near the top count more.\"\"\"\n    dcg = sum(1 / math.log2(r + 1)\n              for r, i in enumerate(retrieved_ids[:k], start=1) if i in relevant_ids)\n    ideal = sum(1 / math.log2(r + 1) for r in range(1, min(len(relevant_ids), k) + 1))\n    return dcg / ideal if ideal else 0.0\ndef evaluate_retriever(",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 27
+    },
+    {
+        "text": "+ 1) for r in range(1, min(len(relevant_ids), k) + 1))\n    return dcg / ideal if ideal else 0.0\ndef evaluate_retriever(retrieve_fn, golden, k=5):\n    totals = {\"hit\": 0, \"recall\": 0, \"mrr\": 0, \"ndcg\": 0}\n    for ex in golden:\n        ids = [d.metadata[\"chunk_id\"] for d in retrieve_fn(ex[\"question\"])]  # needs chunk_id!\n        rel = ex[\"relevant_ids\"]\n        totals[\"hit\"]    += hit_rate_at_k(ids, rel, k)\n        totals[\"recall\"] += recall_at_k(ids, rel, k)\n        totals[\"mrr\"]    += mrr(ids, rel)\n        totals[\"ndcg\"]   += ndcg_at_k(ids, rel, k)\n    return {m: v / len(golden) for m, v in totals.items()}\n# A/B test any change: chunk size, hybrid vs dense, with/without reranker\n# print(evaluate_retriever(dense.invoke, golden))\n# print(evaluate_retriever(retrieve_and_rerank, golden))",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 27
+    },
+    {
+        "text": "reranker\n# print(evaluate_retriever(dense.invoke, golden))\n# print(evaluate_retriever(retrieve_and_rerank, golden))",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 27
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 28\nStep 3: generation metrics\nMetric Question it answers Needs ground truth?\nFaithfulness Is every claim in the answer supported by the retrieved context? No\nAnswer relevance Does the answer address the question? No\nContext precision Are retrieved chunks relevant and ranked high? Yes\nContext recall Did the context contain everything needed? Yes\nAnswer correctness Does the answer match the ground truth? Yes\nLLM-as-judge faithfulness check:\nfrom pydantic import BaseModel, Field\nclass FaithfulnessVerdict(BaseModel):\n    unsupported_claims: list[str] = Field(description=\"Claims NOT supported by the context\")\n    faithful: bool\njudge_prompt = ChatPromptTemplate.from_template(\"\"\"You are a strict fact-checker.\nBreak the ANSWER into individual claims. Check each",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 28
+    },
+    {
+        "text": "= ChatPromptTemplate.from_template(\"\"\"You are a strict fact-checker.\nBreak the ANSWER into individual claims. Check each claim against the CONTEXT only.\nList any claim the context does not support. Do not use outside knowledge.\n<context>{context}</context>\n<answer>{answer}</answer>\"\"\")\njudge = judge_prompt | llm.with_structured_output(FaithfulnessVerdict)\ndef faithfulness(question):\n    out = rag_with_sources.invoke(question)\n    return judge.invoke({\"context\": format_docs(out[\"docs\"]), \"answer\": out[\"answer\"]})\nRAGAS packages these metrics as a library (its API changes between versions, so check the docs).\nAlternatives: DeepEval, TruLens, LangSmith evaluators.\nReading the results\nPattern Diagnosis Fix\nLow context recall / hit rate Retriever is not finding evidence Chunking, hybrid, embedd",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 28
+    },
+    {
+        "text": "e results\nPattern Diagnosis Fix\nLow context recall / hit rate Retriever is not finding evidence Chunking, hybrid, embeddings, rewriting, larger\nk\nHigh recall, low precision Too much noise Re-ranker, smaller k, thresholds\nGood retrieval, low faithfulness Generator hallucinates or ignores\ncontext\nStricter prompt, lower temperature, better\nmodel\nFaithful but low relevance Answers the wrong question Prompt, query understanding\nGood offline, bad in production Eval set unlike real queries Refresh dataset from production logs\nEvaluation in practice\n• Offline: run in CI; every change to chunking, prompts or models must pass regression thresholds.\n• Online: thumbs up/down, tracing, latency, cost per query, abstention rate, sampled human review.\n• LLM-judge caveats: bias toward longer answers and ow",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 28
+    },
+    {
+        "text": ", latency, cost per query, abstention rate, sampled human review.\n• LLM-judge caveats: bias toward longer answers and own outputs. Use a strong fixed judge, a clear rubric,\nand spot-check against human labels.\n• Track latency and cost with quality: +2% quality at 3x latency may not be worth it.\n◂ Module 12 | Contents | Next: Module 14 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 28
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 29\nModule 14: Conversational RAG\nThe problem\nBasic RAG treats every question independently. Real users talk like this:\nUser: What is the leave policy for full-time employees?\nBot:  24 days of paid leave per year.\nUser: What about contractors?     <- alone, this retrieves garbage\nThe fix: rewrite the follow-up into a standalone question using the chat history, then retrieve with\nthat.\nHistory + follow-up -> [Condense to standalone question] -> Retrieve -> Generate (with history)\nHistory is used twice: once to rewrite the query for retrieval, once so the answer stays coherent.\nCode: history-aware RAG\nfrom langchain_core.messages import HumanMessage, AIMessage\nfrom langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder\n# Step 1: rewrite the f",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 29
+    },
+    {
+        "text": "manMessage, AIMessage\nfrom langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder\n# Step 1: rewrite the follow-up into a self-contained search query\ncondense_prompt = ChatPromptTemplate.from_messages([\n    (\"system\",\n     \"Given the chat history and the latest user message, rewrite the message as a \"\n     \"standalone question that makes sense without the history. \"\n     \"Do NOT answer it. If it is already standalone, return it unchanged.\"),\n    MessagesPlaceholder(\"history\"),\n    (\"human\", \"{question}\"),\n])\ncondense_chain = condense_prompt | llm | StrOutputParser()\n# Step 2: answer prompt, also sees history so references stay coherent\nanswer_prompt = ChatPromptTemplate.from_messages([\n    (\"system\",\n     \"Answer ONLY from the context. If it is not there, say \"\n     \"\\\"I don'",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 29
+    },
+    {
+        "text": "omptTemplate.from_messages([\n    (\"system\",\n     \"Answer ONLY from the context. If it is not there, say \"\n     \"\\\"I don't know based on the provided documents.\\\"\\n\\n\"\n     \"<context>\\n{context}\\n</context>\"),\n    MessagesPlaceholder(\"history\"),\n    (\"human\", \"{question}\"),\n])\nanswer_chain = answer_prompt | llm | StrOutputParser()\nMAX_TURNS = 6   # keep the last 6 exchanges only (cost + \"lost in the middle\")\ndef chat_rag(question: str, history: list):\n    recent = history[-MAX_TURNS * 2:]                      # each turn = 2 messages\n    # Skip the extra LLM call on the first turn: nothing to resolve yet\n    standalone = (\n        condense_chain.invoke({\"question\": question, \"history\": recent})\n        if recent else question\n    )\n    docs = retriever.invoke(standalone)",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 29
+    },
+    {
+        "text": "n, \"history\": recent})\n        if recent else question\n    )\n    docs = retriever.invoke(standalone)                    # retrieve on the REWRITTEN query\n    answer = answer_chain.invoke({\n        \"context\": format_docs(docs),\n        \"history\": recent,\n        \"question\": question,                              # generate for the ORIGINAL wording\n    })\n    # Store only Q and A. Never store retrieved chunks in history (token bloat).\n    history += [HumanMessage(question), AIMessage(answer)]\n    return answer, docs, standalone\n# Per-user sessions. Use Redis or a DB in production, never a global dict.\nsessions: dict[str, list] = {}\nh = sessions.setdefault(\"user-42\", [])\nprint(chat_rag(\"What is the leave policy for full-time employees?\", h)[0])\na, _, rewritten = chat_rag(\"What about contracto",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 29
+    },
+    {
+        "text": "nt(chat_rag(\"What is the leave policy for full-time employees?\", h)[0])\na, _, rewritten = chat_rag(\"What about contractors?\", h)\nprint(rewritten)   # e.g. \"What is the leave policy for contractors?\"",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 29
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 30\nMemory strategies\nStrategy How Trade-off\nBuffer (full) Keep everything Simple, but cost and latency grow every turn\nWindow Keep the last N turns Cheap, but forgets early details\nSummary LLM summarizes old turns; keep summary\n+ recent turns\nBounded size, may lose details, extra call\nEntity / fact\nmemory\nExtract durable facts into a profile Great for personalization; needs care with privacy\nIn LangGraph, a checkpointer (MemorySaver, or Postgres/Redis-backed) persists state per thread_id. APIs\nshift between versions, so verify against the current docs.\nPitfalls\n• Condenser answers instead of rewriting: prompt it explicitly (\"do NOT answer\") and test it.\n• Topic switch: the condenser drags old context into an unrelated new query. Tell it to leave unrelate",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 30
+    },
+    {
+        "text": "er\") and test it.\n• Topic switch: the condenser drags old context into an unrelated new query. Tell it to leave unrelated\nquestions unchanged.\n• Retrieved chunks stored in history bloat tokens and resurface stale evidence.\n• Cross-user leakage: key history by authenticated user and session.\n• Extra latency: the condense step is one more LLM call; use a small, fast model.\n◂ Module 13 | Contents | Next: Module 15 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 30
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 31\nModule 15: Agentic RAG\nFrom pipeline to loop\nBasic RAG follows a fixed path. Agentic RAG lets the LLM decide in a loop: should I retrieve? which source?\nare the docs good enough (if not, rewrite and retry)? is the question multi-part?\nCommon patterns\nPattern What it does\nRouting Classify the query; send it to the right source or skip retrieval\nCorrective RAG (CRAG) Grade retrieved docs; if poor, rewrite the query or fall back to web search\nSelf-RAG / self-check After generating, check groundedness and relevance; regenerate if it fails\nMulti-hop /\ndecomposition\nAnswer sub-questions in sequence, using earlier results for later queries\nTool-using agent Retriever is one tool among many (SQL, calculator, APIs) chosen via function calling\nLangGraph in 30 se",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 31
+    },
+    {
+        "text": "Tool-using agent Retriever is one tool among many (SQL, calculator, APIs) chosen via function calling\nLangGraph in 30 seconds\n• State: a shared dictionary passed through the graph.\n• Nodes: functions that read state and return updates.\n• Edges: fixed transitions. Conditional edges pick the next node from the state.\n• Cycles are allowed, which is what makes loops possible.",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 31
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 32\nCode: Corrective RAG with a retry loop\n# pip install langgraph\nfrom typing import TypedDict, List\nfrom pydantic import BaseModel\nfrom langchain_core.documents import Document\nfrom langgraph.graph import StateGraph, START, END\nclass State(TypedDict):\n    question: str            # current (possibly rewritten) search query\n    original_question: str   # what the user actually asked\n    docs: List[Document]\n    answer: str\n    retries: int\nclass Grade(BaseModel):\n    relevant: bool\ngrader = (\n    ChatPromptTemplate.from_template(\n        \"Does this passage contain information useful for answering the question?\\n\"\n        \"<question>{question}</question>\\n<passage>{passage}</passage>\")\n    | llm.with_structured_output(Grade)\n)\nrewriter = (\n    ChatPromptT",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 32
+    },
+    {
+        "text": "stion}</question>\\n<passage>{passage}</passage>\")\n    | llm.with_structured_output(Grade)\n)\nrewriter = (\n    ChatPromptTemplate.from_template(\n        \"The search for this question returned nothing useful. Rewrite it as a better \"\n        \"search query using different keywords. Return only the query.\\nQuestion: {question}\")\n    | llm | StrOutputParser()\n)\n# --- Nodes ---\ndef retrieve(state: State):\n    return {\"docs\": retriever.invoke(state[\"question\"])}\ndef grade_docs(state: State):\n    # .batch() grades all chunks in parallel instead of one by one\n    verdicts = grader.batch(\n        [{\"question\": state[\"original_question\"], \"passage\": d.page_content}\n         for d in state[\"docs\"]]\n    )\n    return {\"docs\": [d for d, v in zip(state[\"docs\"], verdicts) if v.relevant]}\ndef rewrite(state:",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 32
+    },
+    {
+        "text": "state[\"docs\"]]\n    )\n    return {\"docs\": [d for d, v in zip(state[\"docs\"], verdicts) if v.relevant]}\ndef rewrite(state: State):\n    return {\"question\": rewriter.invoke({\"question\": state[\"question\"]}),\n            \"retries\": state[\"retries\"] + 1}\ndef generate(state: State):\n    ans = (answer_prompt | llm | StrOutputParser()).invoke({\n        \"context\": format_docs(state[\"docs\"]),\n        \"history\": [],\n        \"question\": state[\"original_question\"],\n    })\n    return {\"answer\": ans}\ndef give_up(state: State):\n    return {\"answer\": \"I don't know based on the provided documents.\"}\n# --- Conditional edge: the \"agentic\" decision ---\ndef route_after_grading(state: State):\n    if state[\"docs\"]:\n        return \"generate\"            # at least one good chunk\n    if state[\"retries\"] >= 2:\n        r",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 32
+    },
+    {
+        "text": "if state[\"docs\"]:\n        return \"generate\"            # at least one good chunk\n    if state[\"retries\"] >= 2:\n        return \"give_up\"             # HARD LIMIT: never loop forever\n    return \"rewrite\"                 # try again with a better query\n# --- Wire the graph ---\ng = StateGraph(State)\ng.add_node(\"retrieve\", retrieve)\ng.add_node(\"grade\", grade_docs)\ng.add_node(\"rewrite\", rewrite)\ng.add_node(\"generate\", generate)\ng.add_node(\"give_up\", give_up)\ng.add_edge(START, \"retrieve\")\ng.add_edge(\"retrieve\", \"grade\")\ng.add_conditional_edges(\"grade\", route_after_grading,\n                        {\"generate\": \"generate\", \"rewrite\": \"rewrite\", \"give_up\": \"give_up\"})\ng.add_edge(\"rewrite\", \"retrieve\")    # the loop\ng.add_edge(\"generate\", END)\ng.add_edge(\"give_up\", END)",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 32
+    },
+    {
+        "text": "ewrite\", \"retrieve\")    # the loop\ng.add_edge(\"generate\", END)\ng.add_edge(\"give_up\", END)",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 32
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 33\napp = g.compile()\nq = \"What happens to my unused leave?\"\nresult = app.invoke({\"question\": q, \"original_question\": q,\n                     \"docs\": [], \"answer\": \"\", \"retries\": 0})\nprint(result[\"answer\"], \"| retries used:\", result[\"retries\"])\nSTART -> retrieve -> grade --(good docs)--> generate -> END\n            ^           |\n            |      (no good docs, retries < 2)\n            +-- rewrite <+\n                        |\n                (retries >= 2) --> give_up -> END\nCode: retriever as a tool (LLM-driven routing)\nfrom langchain_core.tools import tool\n@tool\ndef search_policies(query: str) -> str:\n    \"\"\"Search the company HR and finance policy documents. Use for any policy question.\"\"\"\n    return format_docs(retriever.invoke(query))\n@tool\ndef calc",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 33
+    },
+    {
+        "text": "finance policy documents. Use for any policy question.\"\"\"\n    return format_docs(retriever.invoke(query))\n@tool\ndef calculator(expression: str) -> str:\n    \"\"\"Evaluate a basic arithmetic expression like '24 * 3'.\"\"\"\n    # NEVER eval() untrusted input in production. Use a safe parser like this one.\n    import ast, operator\n    ops = {ast.Add: operator.add, ast.Sub: operator.sub,\n           ast.Mult: operator.mul, ast.Div: operator.truediv}\n    def ev(n):\n        if isinstance(n, ast.Constant): return n.value\n        if isinstance(n, ast.BinOp): return ops[type(n.op)](ev(n.left), ev(n.right))\n        raise ValueError(\"unsupported\")\n    return str(ev(ast.parse(expression, mode=\"eval\").body))\nllm_with_tools = llm.bind_tools([search_policies, calculator])\nmsg = llm_with_tools.invoke(\"Hi!\")",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 33
+    },
+    {
+        "text": "de=\"eval\").body))\nllm_with_tools = llm.bind_tools([search_policies, calculator])\nmsg = llm_with_tools.invoke(\"Hi!\")                 # no tool call -> no retrieval needed\nmsg = llm_with_tools.invoke(\"How many leave days do I get?\")\nprint(msg.tool_calls)                              # model chose search_policies\nTrade-offs and guardrails\nBenefit Cost\nHandles messy, multi-part, multi-source\nquestions\nLatency: several LLM calls per query\nSelf-corrects bad retrieval Cost: grading and rewriting multiply tokens\nSkips retrieval when unnecessary Non-determinism: harder to test and debug\nFlexible tool use Failure modes: infinite loops, wrong tool, compounding errors\nStart with the simplest pipeline that meets your quality bar. Add agentic behavior only where evaluation shows\nthe failures need it.\nGu",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 33
+    },
+    {
+        "text": "simplest pipeline that meets your quality bar. Add agentic behavior only where evaluation shows\nthe failures need it.\nGuardrails: max-iterations cap, timeouts, token or cost budget per request, least-privilege tools, human\napproval for risky actions, full tracing. Evaluate trajectories too: right tool? how many steps? needless loops?\ncorrect abstention?\n◂ Module 14 | Contents | Next: Module 16 ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 33
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 34\nPART 5: PRODUCTION\nModule 16: Deployment\nWhat changes in production\nA notebook works for one user, once. Production needs concurrency, low latency, reliability, security, cost\ncontrol, monitoring, and safe updates of index and prompts.\nClient -> API Gateway / Auth / Rate limit -> RAG API (FastAPI, N replicas)\n              |-> Cache (Redis)\n              |-> Vector DB (managed or self-hosted)\n              |-> LLM provider (retry, timeout, fallback)\n              |-> Session store (Redis/Postgres)\n              |-> Tracing + metrics (LangSmith/Langfuse, Prometheus)\nOffline: ingestion worker -> load -> chunk -> embed -> upsert into Vector DB\nKeep ingestion (batch, heavy) separate from serving (low latency).",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 34
+    },
+    {
+        "text": "ctor DB\nKeep ingestion (batch, heavy) separate from serving (low latency).",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 34
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 35\nCode: FastAPI service\n# main.py   pip install fastapi uvicorn[standard]\nimport os, json, secrets\nfrom contextlib import asynccontextmanager\nfrom fastapi import FastAPI, HTTPException, Depends, Header\nfrom fastapi.responses import StreamingResponse\nfrom pydantic import BaseModel, Field\nstate = {}   # heavy objects created ONCE at startup\n@asynccontextmanager\nasync def lifespan(app: FastAPI):\n    # Load models and connect to the DB at startup, NOT per request\n    emb = HuggingFaceEmbeddings(model_name=\"BAAI/bge-small-en-v1.5\",\n                                encode_kwargs={\"normalize_embeddings\": True})\n    vs = Chroma(persist_directory=\"/data/chroma_db\", embedding_function=emb)\n    state[\"retriever\"] = vs.as_retriever(search_kwargs={\"k\": 4})\n    state[",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 35
+    },
+    {
+        "text": "y=\"/data/chroma_db\", embedding_function=emb)\n    state[\"retriever\"] = vs.as_retriever(search_kwargs={\"k\": 4})\n    state[\"llm\"] = ChatAnthropic(model=\"claude-sonnet-5-5\", temperature=0,\n                                 timeout=30, max_retries=2)   # timeouts + retries\n    yield\n    state.clear()\napp = FastAPI(lifespan=lifespan, title=\"Company RAG API\")\n# --- Schemas: validate input, cap length (cost + abuse protection) ---\nclass ChatRequest(BaseModel):\n    session_id: str = Field(min_length=1, max_length=64)\n    question: str = Field(min_length=1, max_length=2000)\nclass Source(BaseModel):\n    source: str | None\n    page: int | None\nclass ChatResponse(BaseModel):\n    answer: str\n    sources: list[Source]\n# --- Auth: constant-time comparison; use OAuth/JWT for real user auth ---\ndef verify_ke",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 35
+    },
+    {
+        "text": ": str\n    sources: list[Source]\n# --- Auth: constant-time comparison; use OAuth/JWT for real user auth ---\ndef verify_key(x_api_key: str = Header(...)):\n    if not secrets.compare_digest(x_api_key, os.environ[\"APP_API_KEY\"]):\n        raise HTTPException(status_code=401, detail=\"Invalid API key\")\n@app.get(\"/health\")                      # liveness/readiness probe\nasync def health():\n    return {\"status\": \"ok\"}\n@app.post(\"/chat\", response_model=ChatResponse, dependencies=[Depends(verify_key)])\nasync def chat(req: ChatRequest):\n    history = await load_history(req.session_id)             # Redis/DB (not shown)\n    standalone = (await (condense_prompt | state[\"llm\"] | StrOutputParser())\n                  .ainvoke({\"question\": req.question, \"history\": history[-12:]})\n                  if histor",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 35
+    },
+    {
+        "text": "utParser())\n                  .ainvoke({\"question\": req.question, \"history\": history[-12:]})\n                  if history else req.question)\n    docs = await state[\"retriever\"].ainvoke(standalone)      # async: don't block the loop\n    if not docs:\n        return ChatResponse(answer=\"I don't know based on the provided documents.\",\n                            sources=[])\n    answer = await (answer_prompt | state[\"llm\"] | StrOutputParser()).ainvoke({\n        \"context\": format_docs(docs), \"history\": history[-12:], \"question\": req.question})\n    await save_turn(req.session_id, req.question, answer)    # not shown\n    return ChatResponse(\n        answer=answer,\n        sources=[Source(source=d.metadata.get(\"source\"), page=d.metadata.get(\"page\"))\n                 for d in docs],\n    )\n@app.post(",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 35
+    },
+    {
+        "text": "=[Source(source=d.metadata.get(\"source\"), page=d.metadata.get(\"page\"))\n                 for d in docs],\n    )\n@app.post(\"/chat/stream\", dependencies=[Depends(verify_key)])\nasync def chat_stream(req: ChatRequest):\n    docs = await state[\"retriever\"].ainvoke(req.question)\n    async def events():                                      # Server-Sent Events\n        chain = answer_prompt | state[\"llm\"] | StrOutputParser()\n        async for token in chain.astream({\"context\": format_docs(docs),\n                                          \"history\": [], \"question\": req.question}):\n            yield f\"data: {json.dumps({'token': token})}\\n\\n\"\n        yield \"data: [DONE]\\n\\n\"\n    return StreamingResponse(events(), media_type=\"text/event-stream\")\nRun locally: uvicorn main:app --host 0.0.0.0 --port 8000",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 35
+    },
+    {
+        "text": "StreamingResponse(events(), media_type=\"text/event-stream\")\nRun locally: uvicorn main:app --host 0.0.0.0 --port 8000",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 35
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 36\nDockerfile\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n# Bake the embedding model into the image: no download on cold start\nRUN python -c \"from sentence_transformers import SentenceTransformer; \\\nSentenceTransformer('BAAI/bge-small-en-v1.5')\"\nCOPY . .\nRUN useradd -m appuser && chown -R appuser /app\nUSER appuser                                   # don't run as root\nEXPOSE 8000\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\nPass secrets (ANTHROPIC_API_KEY, APP_API_KEY) as runtime environment variables or from a secrets manager.\nNever bake them into the image or commit them to Git.\nProduction checklist\nArea What to do\nLatency Stream tokens, async I/O, parallelize indepe",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 36
+    },
+    {
+        "text": "e image or commit them to Git.\nProduction checklist\nArea What to do\nLatency Stream tokens, async I/O, parallelize independent steps, small models for rewrite and grading, cap\nmax_tokens\nCaching Cache embeddings and frequent queries; provider prompt caching. Semantic caching needs a strict\nsimilarity threshold\nReliability Timeouts, retries with backoff, fallback model or provider, circuit breakers, graceful degradation\nScaling Stateless replicas behind a load balancer, session state in Redis, autoscale on CPU or latency\nVector DB Managed or server-based store (Qdrant, pgvector, Pinecone), not a local Chroma folder. Replicas and\nbackups\nIndex updates Incremental indexing with content hashes, versioned indexes, blue/green swap when re-embedding\nSecurity AuthN/AuthZ, per-user ACL filters, rate",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 36
+    },
+    {
+        "text": "th content hashes, versioned indexes, blue/green swap when re-embedding\nSecurity AuthN/AuthZ, per-user ACL filters, rate limits, input caps, injection defenses, PII redaction, secrets\nmanager\nObservability Trace every request (question, rewritten query, chunk IDs, prompt, answer, latency, tokens, cost);\ndashboards for p50/p95, errors, abstention, thumbs-down\nQuality gates Golden-set eval in CI blocking regressions; canary or shadow releases\nCost Per-user token budgets, model routing, context compression, cost-per-query monitoring\nCompliance Data residency, retention, audit logs, deletion path for user data\nSelf-hosting vs API models\nAPI (Claude, GPT, etc.) Self-hosted open model (vLLM, TGI)\nFastest to ship, top quality, no GPU ops Data stays in your environment, predictable cost at high vo",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 36
+    },
+    {
+        "text": "n model (vLLM, TGI)\nFastest to ship, top quality, no GPU ops Data stays in your environment, predictable cost at high volume\nPer-token cost, vendor dependency You own GPU ops, scaling, upgrades, quantization\nStart with an API. Self-host only for privacy, regulatory or high-volume cost reasons.\nCapstone project: Company Knowledge Assistant\n1. Ingest 3-5 PDFs and Markdown files with metadata (source, page, department, chunk_id). Compare 2 chunk\nsizes.\n2. Index with bge-small in Chroma, then migrate to Qdrant or pgvector.\n3. Basic RAG with citations and an \"I don't know\" path.\n4. Advanced RAG: hybrid search, cross-encoder re-ranking, one pre-retrieval technique.\n5. Evaluate: 30-question golden set incl. 5 unanswerable. Report hit rate, MRR and faithfulness per variant.",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 36
+    },
+    {
+        "text": "30-question golden set incl. 5 unanswerable. Report hit rate, MRR and faithfulness per variant.",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 36
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 37\n6. Conversational: query condensing plus session memory.\n7. Agentic: LangGraph CRAG loop with a retry cap and a routing step.\n8. Deploy: FastAPI with streaming, Docker, API-key auth, tracing, README with architecture and eval results.\nInterview story that wins: \"I measured dense vs hybrid vs hybrid+rerank, here are the numbers, and here is\nwhat I changed because of them.\"\n◂ Module 15 | Contents | Next: Interview Question Bank ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 37
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 38\nPART 6: INTERVIEW QUESTION BANK\nInterview Question Bank\nAnswers are written to be said in 15-30 seconds. Give the short answer first and expand only if the interviewer\nprobes. Tick the box when you can answer without looking. Click ◂ self-test under any answer to jump to the\npractice list.\nModule 1: Transformer\n1. What problem did Transformers solve over RNNs?\nSequential processing blocked parallel training, and long-range dependencies faded. Self-attention connects\nany two tokens directly and parallelizes across the sequence.\n◂ self-test\n2. What do Q, K and V represent?\nQuery is what a token is looking for, Key is what it offers for matching, Value is the content passed along.\nAttention weights come from Q.K and are used to mix the Vs.\n◂ self-test\n3.",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 38
+    },
+    {
+        "text": "matching, Value is the content passed along.\nAttention weights come from Q.K and are used to mix the Vs.\n◂ self-test\n3. Why is attention O(n^2)?\nIt builds an n x n score matrix. FlashAttention avoids materializing it in GPU memory (same math, less\nmemory traffic); sparse or sliding-window variants reduce actual compute.\n◂ self-test\n4. What is the KV cache, and why does it dominate inference memory?\nIt stores Keys and Values of all previous tokens so each new token need not recompute them. It grows\nlinearly with sequence length x layers x batch size.\n◂ self-test\n5. What are MQA and GQA?\nMulti-Query and Grouped-Query Attention share K/V heads across multiple query heads. This shrinks the KV\ncache and speeds decoding with little quality loss.\n◂ self-test\n6. Why positional encoding, and what",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 38
+    },
+    {
+        "text": "his shrinks the KV\ncache and speeds decoding with little quality loss.\n◂ self-test\n6. Why positional encoding, and what is RoPE?\nAttention is order-blind. RoPE rotates Q and K by position-dependent angles so scores depend on relative\ndistance, and it extends to longer contexts better than learned absolute positions.\n◂ self-test\n7. Why do decoder-only models dominate today?\nA simple objective (next-token prediction) scales well, and one model handles almost any task through\nprompting.\n◂ self-test",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 38
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 39\nModule 2: Tokenization\n8. What is byte-level BPE and why use it?\nBPE over raw bytes, so any Unicode string is representable and there is no out-of-vocabulary problem.\n◂ self-test\n9. Why does the same text give different token counts on different models?\nEach model has its own tokenizer and vocabulary. Always count with the target model's tokenizer.\n◂ self-test\n10. Why is Hindi more expensive than English in most APIs?\nTokenizers are trained mostly on English, so Devanagari splits into more, smaller pieces: more tokens, more\ncost, less usable context.\n◂ self-test\n11. Why do LLMs fail at counting letters?\nThey see sub-word tokens, not characters, so letter-level structure is not directly visible.\n◂ self-test\n12. Vocabulary size trade-off?\nLarger means f",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 39
+    },
+    {
+        "text": "characters, so letter-level structure is not directly visible.\n◂ self-test\n12. Vocabulary size trade-off?\nLarger means fewer tokens per text (cheaper inference) but a bigger embedding and output matrix, and rare\ntokens are under-trained.\n◂ self-test\nModule 3: Embeddings\n13. Static vs contextual embeddings?\nStatic (Word2Vec) gives one vector per word. Contextual (BERT-style) vectors change with surrounding text,\nso \"bank\" gets different vectors in different sentences.\n◂ self-test\n14. Why normalize embeddings?\nAfter L2 normalization, dot product equals cosine similarity, which is faster to compute and consistent across\nvector DBs.\n◂ self-test\n15. Bi-encoder vs cross-encoder?\nBi-encoders embed texts independently (fast, precomputable, used for retrieval). Cross-encoders score the\npair jointly",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 39
+    },
+    {
+        "text": "?\nBi-encoders embed texts independently (fast, precomputable, used for retrieval). Cross-encoders score the\npair jointly (accurate, slow, used for re-ranking).\n◂ self-test\n16. What are query/passage prefixes (E5, BGE)?\nSome models were trained with prefixes like \"query:\" and \"passage:\" for asymmetric search. Omitting them\ndegrades retrieval, so read the model card.\n◂ self-test\n17. How do you fine-tune an embedding model?\nContrastive learning on (query, positive passage) pairs, ideally with hard negatives mined from your own\nretriever's mistakes.\n◂ self-test\n18. You upgrade the embedding model. What happens to your index?\nVectors from different models are not comparable, so you must re-embed everything. Build the new index in\nparallel and cut over.\n◂ self-test",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 39
+    },
+    {
+        "text": "o you must re-embed everything. Build the new index in\nparallel and cut over.\n◂ self-test",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 39
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 40\nModule 4: LLMs\n19. Pretraining vs SFT vs RLHF?\nPretraining learns language and knowledge via next-token prediction. SFT teaches instruction following from\ndemonstrations. RLHF/DPO aligns outputs to human preferences.\n◂ self-test\n20. DPO vs RLHF?\nDPO optimizes directly on preference pairs without a separate reward model or PPO loop, so it is simpler and\nmore stable.\n◂ self-test\n21. Temperature vs top-p?\nTemperature reshapes the whole distribution (sharper or flatter). Top-p truncates to the smallest set of\ntokens whose cumulative probability exceeds p. Tune one, not both aggressively.\n◂ self-test\n22. Why can temperature=0 still give different outputs?\nGPU floating-point non-associativity, batching and provider-side changes can alter results slightly.\n◂",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 40
+    },
+    {
+        "text": "ifferent outputs?\nGPU floating-point non-associativity, batching and provider-side changes can alter results slightly.\n◂ self-test\n23. What is LoRA?\nFreeze base weights and train small low-rank adapter matrices, typically under 1% of parameters. QLoRA\nadds a 4-bit quantized base model.\n◂ self-test\n24. Prefill vs decode?\nPrefill processes the whole prompt in parallel (compute-bound). Decode generates one token at a time\n(memory-bandwidth-bound). That is why output tokens are slower and costlier than input.\n◂ self-test\n25. Why do LLMs hallucinate?\nThey optimize for plausible continuations, not verified truth, and training rewards answering over abstaining.\n◂ self-test",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 40
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 41\nModule 5: Prompt Engineering\n26. Zero-shot vs few-shot vs CoT?\nZero-shot is the instruction alone. Few-shot adds examples to fix format or behavior. CoT asks for\nstep-by-step reasoning, which helps multi-step problems.\n◂ self-test\n27. What is prompt injection?\nUntrusted text (user input or retrieved docs) that tries to override your instructions. Mitigate with delimiters,\nleast-privilege tools, output validation and no secrets in prompts.\n◂ self-test\n28. Direct vs indirect injection?\nDirect comes from the user's own message. Indirect is hidden in content the system fetches (web page, PDF,\nemail), which is the bigger RAG risk.\n◂ self-test\n29. How do you version and test prompts?\nKeep prompts in version control, run each change against a fixed eval set,",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 41
+    },
+    {
+        "text": "test\n29. How do you version and test prompts?\nKeep prompts in version control, run each change against a fixed eval set, and compare with metrics or an\nLLM judge instead of spot-checking.\n◂ self-test\n30. Is the system prompt a security boundary?\nNo. It is a strong steer, not an enforcement mechanism. Enforce access control and safety in code.\n◂ self-test\nModule 6: LLM APIs\n31. Are LLM APIs stateful?\nNo. You resend the conversation each call, so cost grows with history unless you trim or summarize.\n◂ self-test\n32. How does function calling work?\nYou provide JSON-schema tool definitions. The model returns a structured call, your code executes it, and\nyou send the result back for the final answer. The model never runs code itself.\n◂ self-test\n33. How do you get reliable structured output?\nUse",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 41
+    },
+    {
+        "text": "k for the final answer. The model never runs code itself.\n◂ self-test\n33. How do you get reliable structured output?\nUse native structured-output or tool-schema features, validate with Pydantic, and retry on failure.\nPrompt-only JSON is the least reliable.\n◂ self-test\n34. How do you handle 429s and timeouts?\nExponential backoff with jitter, timeouts, a fallback model or provider, and queues for bursts.\n◂ self-test\n35. Name four ways to cut LLM cost.\nRoute easy queries to smaller models, prompt caching, retrieve fewer and better chunks, and cap\nmax_tokens.\n◂ self-test",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 41
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 42\nModule 7: Vector Databases\n36. Why ANN instead of exact kNN?\nExact search is O(N.d) per query. ANN gets sub-linear time at a small recall cost.\n◂ self-test\n37. How does HNSW work?\nA layered proximity graph. Search starts at a sparse top layer, hops greedily toward the query, and descends\nto denser layers. High recall and fast, but memory-hungry.\n◂ self-test\n38. HNSW vs IVF vs PQ?\nHNSW gives the best recall and latency at high memory use. IVF clusters vectors and searches only nprobe\nclusters (needs training). PQ compresses vectors to save memory and is often paired with IVF.\n◂ self-test\n39. What do efSearch and nprobe control?\nSearch breadth. Higher values mean better recall and higher latency.\n◂ self-test\n40. Pre-filtering vs post-filtering?\nPost-fil",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 42
+    },
+    {
+        "text": "breadth. Higher values mean better recall and higher latency.\n◂ self-test\n40. Pre-filtering vs post-filtering?\nPost-filtering searches then drops non-matches, so you may return fewer than k. Pre-filtering (or filter-aware\ntraversal) restricts candidates first.\n◂ self-test\n41. Why hybrid search?\nDense catches meaning but misses exact tokens (IDs, names). BM25 catches exact tokens but not\nparaphrase. Fuse with RRF.\n◂ self-test\n42. Why is RRF preferred over score averaging?\nDense and BM25 scores sit on different scales. RRF uses only ranks, so no calibration is needed.\n◂ self-test\nModule 8: LangChain\n43. What is LCEL?\nA declarative way to compose Runnables with the pipe operator. Every component gets invoke, stream,\nbatch and async variants for free.\n◂ self-test\n44. What is RunnablePassthrou",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 42
+    },
+    {
+        "text": "rator. Every component gets invoke, stream,\nbatch and async variants for free.\n◂ self-test\n44. What is RunnablePassthrough for?\nForwarding the input unchanged, typically to carry the question alongside retrieved context in a RAG chain.\n◂ self-test\n45. When would you not use LangChain?\nFor simple single-call apps, where the raw SDK has less abstraction, fewer dependencies and easier\ndebugging.\n◂ self-test\n46. How do you debug a chain?\nTrace it with LangSmith or Langfuse, or insert RunnableLambda steps that log intermediate values.\n◂ self-test",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 42
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 43\nModule 9: Document Loaders\n47. Why is metadata essential?\nIt enables filtering, access control, citations, freshness handling and debugging of which source produced an\nanswer.\n◂ self-test\n48. How do you handle scanned PDFs?\nOCR (Tesseract or a cloud OCR service). Without a text layer, standard loaders return empty text.\n◂ self-test\n49. Tables in PDFs break retrieval. Fix?\nUse layout-aware parsers (Unstructured, Docling, LlamaParse), convert tables to Markdown, or serialize rows\ninto sentences.\n◂ self-test\n50. How do you keep the index in sync with source documents?\nIncremental indexing: hash content, skip unchanged docs, upsert changed ones, delete removed ones.\n◂ self-test\nModule 10: Text Splitters\n51. How do you choose chunk size?\nStart with 300-800",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 43
+    },
+    {
+        "text": "ed ones, delete removed ones.\n◂ self-test\nModule 10: Text Splitters\n51. How do you choose chunk size?\nStart with 300-800 tokens and 10-20% overlap based on content type, then tune against retrieval metrics on\nyour golden set.\n◂ self-test\n52. Why does the recursive splitter work well?\nIt tries natural boundaries first (paragraph, line, sentence, word), so chunks stay coherent.\n◂ self-test\n53. What is the cost of overlap?\nDuplicate storage and potentially duplicate retrieved chunks, so dedupe at retrieval time.\n◂ self-test\n54. Semantic chunking: worth it?\nMore coherent chunks, but extra embedding calls and uneven sizes. Benchmark against recursive splitting\nbefore adopting it.\n◂ self-test",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 43
+    },
+    {
+        "text": "it.\n◂ self-test",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 43
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 44\nModule 11: Basic RAG\n55. Explain RAG in 30 seconds.\nRetrieve relevant chunks from your data at query time and put them in the prompt, so the LLM answers from\nevidence. It adds fresh and private knowledge and reduces hallucination.\n◂ self-test\n56. RAG vs fine-tuning?\nRAG is for knowledge: updatable, citable, access-controllable. Fine-tuning is for behavior, style and format.\n◂ self-test\n57. RAG vs long context?\nLong context is simpler for small corpora but costs more per call, degrades (\"lost in the middle\") and does\nnot scale to large corpora. They can be combined.\n◂ self-test\n58. Bot says \"I don't know\" but the answer is in the docs. Why?\nRetrieval failure: poor chunking, vocabulary mismatch, k too small or wrong embeddings. Inspect the\nretrieved chu",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 44
+    },
+    {
+        "text": ". Why?\nRetrieval failure: poor chunking, vocabulary mismatch, k too small or wrong embeddings. Inspect the\nretrieved chunks first.\n◂ self-test\n59. How do you make the bot abstain properly?\nSimilarity thresholds, an explicit \"I don't know\" instruction, and evaluation on unanswerable questions.\n◂ self-test\nModule 12: Advanced RAG\n60. What is HyDE?\nEmbed an LLM-written hypothetical answer instead of the query. Helps short or abstract queries; fails when\nthe LLM lacks domain knowledge.\n◂ self-test\n61. Why re-rank?\nA cross-encoder scores query-passage pairs far more accurately than bi-encoder similarity. Retrieve 20-50\ncandidates cheaply, then re-rank to the top 4-5.\n◂ self-test\n62. What is MMR?\nMaximal Marginal Relevance balances relevance with diversity, avoiding several near-duplicate chunks",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 44
+    },
+    {
+        "text": "st\n62. What is MMR?\nMaximal Marginal Relevance balances relevance with diversity, avoiding several near-duplicate chunks.\n◂ self-test\n63. Explain parent-document retrieval.\nMatch on small child chunks (precise embeddings), then return their larger parent sections (richer context for\nthe LLM).\n◂ self-test\n64. What is multi-query retrieval?\nGenerate several paraphrases of the question, retrieve for each, and fuse the results. Improves recall for\nambiguous queries.\n◂ self-test\n65. Which advanced technique first, and why?\nBased on failure analysis, but usually hybrid search plus re-ranking: cheap to add and the biggest\nmeasurable jump. Measure before adding more, since each step adds latency.\n◂ self-test",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 44
+    },
+    {
+        "text": "tep adds latency.\n◂ self-test",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 44
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 45\nModule 13: RAG Evaluation\n66. Why evaluate retrieval and generation separately?\nA wrong answer could come from missing evidence or from misusing good evidence, and the fixes are\ndifferent.\n◂ self-test\n67. Recall@k vs precision@k vs MRR vs nDCG?\nRecall@k: share of relevant items found in the top-k. Precision@k: share of the top-k that is relevant. MRR:\nrank of the first relevant hit. nDCG: relevant items ranked higher count more, with graded relevance.\n◂ self-test\n68. Faithfulness vs answer correctness?\nFaithfulness checks support from the retrieved context. Correctness checks agreement with the ground\ntruth. An answer can be faithful but wrong if the source document was wrong.\n◂ self-test\n69. Limitations of LLM-as-judge?\nBias toward longer answers and",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 45
+    },
+    {
+        "text": "but wrong if the source document was wrong.\n◂ self-test\n69. Limitations of LLM-as-judge?\nBias toward longer answers and its own outputs, prompt sensitivity and cost. Use a strong fixed judge, a\nclear rubric, and spot-check against human labels.\n◂ self-test\n70. How do you build a golden set with no labels?\nSample real queries, have experts write questions, generate synthetic Q&A from chunks and review a\nsample, and include unanswerable questions.\n◂ self-test\nModule 14: Conversational RAG\n71. Why not embed a follow-up directly?\n\"What about contractors?\" has no standalone meaning. Rewrite it into a self-contained question using the\nhistory before retrieval.\n◂ self-test\n72. How do you manage growing history?\nWindow the last N turns, summarize older ones, or store key facts. Never store retrie",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 45
+    },
+    {
+        "text": "How do you manage growing history?\nWindow the last N turns, summarize older ones, or store key facts. Never store retrieved chunks in history.\n◂ self-test\n73. What is a common failure of the condense step?\nIt answers instead of rewriting, or drags old topic context into an unrelated new question. Fix with an explicit\nprompt and tests.\n◂ self-test\n74. How do you prevent cross-user data leakage?\nKey sessions by authenticated user and session ID, store them in Redis or a DB, and apply ACL filters at\nretrieval.\n◂ self-test",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 45
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 46\nModule 15: Agentic RAG\n75. What makes RAG \"agentic\"?\nThe LLM controls the flow: whether to retrieve, which source, whether results are good enough, and whether\nto retry.\n◂ self-test\n76. Explain Corrective RAG.\nGrade retrieved chunks. If they are poor, rewrite the query or fall back to another source (e.g. web search),\nthen generate.\n◂ self-test\n77. Chains vs LangGraph?\nChains are linear. LangGraph supports cycles, shared state, conditional routing, persistence and\nhuman-in-the-loop.\n◂ self-test\n78. How do you stop agent loops?\nIteration caps, recursion limits, timeouts, a token budget and a graceful give-up node.\n◂ self-test\n79. When should you not use an agent?\nWhen queries are simple and uniform, or latency, cost or predictability matter most. A fix",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 46
+    },
+    {
+        "text": "should you not use an agent?\nWhen queries are simple and uniform, or latency, cost or predictability matter most. A fixed pipeline is\ncheaper and easier to debug.\n◂ self-test\nModule 16: Deployment\n80. Why load models at app startup, not per request?\nLoading takes seconds and lots of memory. Per-request loading wrecks latency and can crash the service.\n◂ self-test\n81. How do you enforce document-level permissions?\nStore ACL metadata on chunks and filter inside the vector query using the authenticated user's identity.\nNever let the LLM decide what to hide.\n◂ self-test\n82. What do you monitor in production?\np50/p95 latency, error and timeout rates, cost and tokens per request, abstention rate, retrieval scores, user\nfeedback, sampled faithfulness.\n◂ self-test\n83. How do you update embeddings",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 46
+    },
+    {
+        "text": "st, abstention rate, retrieval scores, user\nfeedback, sampled faithfulness.\n◂ self-test\n83. How do you update embeddings or the index without downtime?\nBuild a new index in parallel (blue/green), validate it with the eval set, then switch traffic atomically.\n◂ self-test\n84. How do you roll out a prompt or model change safely?\nOffline eval in CI first, then canary or shadow traffic, compare quality, latency and cost against baseline, and\nkeep rollback ready.\n◂ self-test",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 46
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 47\nScenario Round (System-Design Style)\nS1. \"Our RAG gives wrong answers. Where do you start?\"\nPull the trace for failing cases and check the retrieved chunks. If evidence is missing, fix retrieval (chunking,\nhybrid, re-rank). If evidence is present but the answer is wrong, fix generation (prompt, model, temperature).\nAdd every failure to the golden set.\n◂ self-test\nS2. \"Design RAG for 1M documents with per-team access control.\"\nIngestion pipeline with incremental indexing and ACL metadata. Server-based vector DB (Qdrant or pgvector)\nwith filter-aware ANN. Hybrid search plus re-ranking. Stateless API replicas with caching. Tracing and a\ngolden-set CI gate.\n◂ self-test\nS3. \"Latency is 8 seconds. Cut it.\"\nTrace each stage. Stream the output, parallelize in",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 47
+    },
+    {
+        "text": "golden-set CI gate.\n◂ self-test\nS3. \"Latency is 8 seconds. Cut it.\"\nTrace each stage. Stream the output, parallelize independent steps, use a small model for rewriting and\ngrading, reduce k and context size, cache frequent queries, and drop agentic steps for simple queries.\n◂ self-test\nS4. \"How do you handle questions about content that is not in the docs?\"\nSimilarity threshold, an abstain instruction, eval on unanswerable questions (check both false answers and\nfalse refusals), and optional escalation to a human or web fallback.\n◂ self-test\nS5. \"Retrieval works in testing but fails in production.\"\nThe eval set does not match real queries. Mine production logs, check index staleness, data drift and missing\nmetadata filters, and refresh the golden set.\n◂ self-test\nContents | Next: Self-Tes",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 47
+    },
+    {
+        "text": "ex staleness, data drift and missing\nmetadata filters, and refresh the golden set.\n◂ self-test\nContents | Next: Self-Test Mode ▸",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 47
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 48\nPART 7: SELF-TEST MODE\nSelf-Test Mode\nRead each question and answer aloud before clicking. Then check yourself against the model answer. Aim to\nanswer every question in under 30 seconds.\nModule 1: Transformer\n1. What problem did Transformers solve over RNNs? [reveal answer ▸]\n2. What do Q, K and V represent? [reveal answer ▸]\n3. Why is attention O(n^2)? [reveal answer ▸]\n4. What is the KV cache, and why does it dominate inference memory? [reveal answer ▸]\n5. What are MQA and GQA? [reveal answer ▸]\n6. Why positional encoding, and what is RoPE? [reveal answer ▸]\n7. Why do decoder-only models dominate today? [reveal answer ▸]\nModule 2: Tokenization\n8. What is byte-level BPE and why use it? [reveal answer ▸]\n9. Why does the same text give different token",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 48
+    },
+    {
+        "text": "Tokenization\n8. What is byte-level BPE and why use it? [reveal answer ▸]\n9. Why does the same text give different token counts on different models? [reveal answer ▸]\n10. Why is Hindi more expensive than English in most APIs? [reveal answer ▸]\n11. Why do LLMs fail at counting letters? [reveal answer ▸]\n12. Vocabulary size trade-off? [reveal answer ▸]\nModule 3: Embeddings\n13. Static vs contextual embeddings? [reveal answer ▸]\n14. Why normalize embeddings? [reveal answer ▸]\n15. Bi-encoder vs cross-encoder? [reveal answer ▸]\n16. What are query/passage prefixes (E5, BGE)? [reveal answer ▸]\n17. How do you fine-tune an embedding model? [reveal answer ▸]\n18. You upgrade the embedding model. What happens to your index? [reveal answer ▸]\nModule 4: LLMs\n19. Pretraining vs SFT vs RLHF? [reveal answer",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 48
+    },
+    {
+        "text": "ding model. What happens to your index? [reveal answer ▸]\nModule 4: LLMs\n19. Pretraining vs SFT vs RLHF? [reveal answer ▸]\n20. DPO vs RLHF? [reveal answer ▸]\n21. Temperature vs top-p? [reveal answer ▸]\n22. Why can temperature=0 still give different outputs? [reveal answer ▸]\n23. What is LoRA? [reveal answer ▸]\n24. Prefill vs decode? [reveal answer ▸]\n25. Why do LLMs hallucinate? [reveal answer ▸]",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 48
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 49\nModule 5: Prompt Engineering\n26. Zero-shot vs few-shot vs CoT? [reveal answer ▸]\n27. What is prompt injection? [reveal answer ▸]\n28. Direct vs indirect injection? [reveal answer ▸]\n29. How do you version and test prompts? [reveal answer ▸]\n30. Is the system prompt a security boundary? [reveal answer ▸]\nModule 6: LLM APIs\n31. Are LLM APIs stateful? [reveal answer ▸]\n32. How does function calling work? [reveal answer ▸]\n33. How do you get reliable structured output? [reveal answer ▸]\n34. How do you handle 429s and timeouts? [reveal answer ▸]\n35. Name four ways to cut LLM cost. [reveal answer ▸]\nModule 7: Vector Databases\n36. Why ANN instead of exact kNN? [reveal answer ▸]\n37. How does HNSW work? [reveal answer ▸]\n38. HNSW vs IVF vs PQ? [reveal answer ▸]",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 49
+    },
+    {
+        "text": "stead of exact kNN? [reveal answer ▸]\n37. How does HNSW work? [reveal answer ▸]\n38. HNSW vs IVF vs PQ? [reveal answer ▸]\n39. What do efSearch and nprobe control? [reveal answer ▸]\n40. Pre-filtering vs post-filtering? [reveal answer ▸]\n41. Why hybrid search? [reveal answer ▸]\n42. Why is RRF preferred over score averaging? [reveal answer ▸]\nModule 8: LangChain\n43. What is LCEL? [reveal answer ▸]\n44. What is RunnablePassthrough for? [reveal answer ▸]\n45. When would you not use LangChain? [reveal answer ▸]\n46. How do you debug a chain? [reveal answer ▸]\nModule 9: Document Loaders\n47. Why is metadata essential? [reveal answer ▸]\n48. How do you handle scanned PDFs? [reveal answer ▸]\n49. Tables in PDFs break retrieval. Fix? [reveal answer ▸]\n50. How do you keep the index in sync with source docum",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 49
+    },
+    {
+        "text": "er ▸]\n49. Tables in PDFs break retrieval. Fix? [reveal answer ▸]\n50. How do you keep the index in sync with source documents? [reveal answer ▸]\nModule 10: Text Splitters\n51. How do you choose chunk size? [reveal answer ▸]\n52. Why does the recursive splitter work well? [reveal answer ▸]\n53. What is the cost of overlap? [reveal answer ▸]\n54. Semantic chunking: worth it? [reveal answer ▸]",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 49
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 50\nModule 11: Basic RAG\n55. Explain RAG in 30 seconds. [reveal answer ▸]\n56. RAG vs fine-tuning? [reveal answer ▸]\n57. RAG vs long context? [reveal answer ▸]\n58. Bot says \"I don't know\" but the answer is in the docs. Why? [reveal answer ▸]\n59. How do you make the bot abstain properly? [reveal answer ▸]\nModule 12: Advanced RAG\n60. What is HyDE? [reveal answer ▸]\n61. Why re-rank? [reveal answer ▸]\n62. What is MMR? [reveal answer ▸]\n63. Explain parent-document retrieval. [reveal answer ▸]\n64. What is multi-query retrieval? [reveal answer ▸]\n65. Which advanced technique first, and why? [reveal answer ▸]\nModule 13: RAG Evaluation\n66. Why evaluate retrieval and generation separately? [reveal answer ▸]\n67. Recall@k vs precision@k vs MRR vs nDCG? [reveal answer",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 50
+    },
+    {
+        "text": "luate retrieval and generation separately? [reveal answer ▸]\n67. Recall@k vs precision@k vs MRR vs nDCG? [reveal answer ▸]\n68. Faithfulness vs answer correctness? [reveal answer ▸]\n69. Limitations of LLM-as-judge? [reveal answer ▸]\n70. How do you build a golden set with no labels? [reveal answer ▸]\nModule 14: Conversational RAG\n71. Why not embed a follow-up directly? [reveal answer ▸]\n72. How do you manage growing history? [reveal answer ▸]\n73. What is a common failure of the condense step? [reveal answer ▸]\n74. How do you prevent cross-user data leakage? [reveal answer ▸]\nModule 15: Agentic RAG\n75. What makes RAG \"agentic\"? [reveal answer ▸]\n76. Explain Corrective RAG. [reveal answer ▸]\n77. Chains vs LangGraph? [reveal answer ▸]\n78. How do you stop agent loops? [reveal answer ▸]\n79. When",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 50
+    },
+    {
+        "text": "reveal answer ▸]\n77. Chains vs LangGraph? [reveal answer ▸]\n78. How do you stop agent loops? [reveal answer ▸]\n79. When should you not use an agent? [reveal answer ▸]\nModule 16: Deployment\n80. Why load models at app startup, not per request? [reveal answer ▸]\n81. How do you enforce document-level permissions? [reveal answer ▸]\n82. What do you monitor in production? [reveal answer ▸]\n83. How do you update embeddings or the index without downtime? [reveal answer ▸]",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 50
+    },
+    {
+        "text": "GenAI & RAG Roadmap ↑ Contents Page 51\n84. How do you roll out a prompt or model change safely? [reveal answer ▸]\nScenario Round (System-Design Style)\nS1. \"Our RAG gives wrong answers. Where do you start?\" [reveal answer ▸]\nS2. \"Design RAG for 1M documents with per-team access control.\" [reveal answer ▸]\nS3. \"Latency is 8 seconds. Cut it.\" [reveal answer ▸]\nS4. \"How do you handle questions about content that is not in the docs?\" [reveal answer ▸]\nS5. \"Retrieval works in testing but fails in production.\" [reveal answer ▸]\nContents | Progress Tracker",
+        "source": "GenAI_RAG_Roadmap_Interactive.pdf",
+        "page": 51
+    }
+]
