@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG MCP Project — Visual Summary &amp; Analytics</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #111831;
+      --card: #161f3d;
+      --card-border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --indigo: #6366f1;
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --teal: #14b8a6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.22), transparent 36%),
+        radial-gradient(circle at 90% 15%, rgba(236, 72, 153, 0.18), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 28px 20px 56px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, rgba(30, 41, 82, 0.95), rgba(22, 31, 61, 0.95));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 20px;
+      padding: 28px 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.08), rgba(168, 85, 247, 0.08), rgba(236, 72, 153, 0.08));
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      border: 1px solid transparent;
+    }
+
+    .badge-cyan { background: rgba(34, 211, 238, 0.14); color: #67e8f9; border-color: rgba(34, 211, 238, 0.35); }
+    .badge-purple { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.35); }
+    .badge-emerald { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .badge-amber { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #67e8f9 45%, #f472b6 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      max-width: 780px;
+      font-size: 0.98rem;
+    }
+
+    .repo-pill {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      min-width: 250px;
+    }
+
+    .repo-pill div {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 2px 0;
+    }
+
+    .repo-pill span.label { color: var(--muted); }
+    .repo-pill span.val { font-weight: 600; color: #f8fafc; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .kpi-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 6px 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    /* Section Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .card-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Pipeline Flow */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .stage {
+      background: rgba(15, 23, 42, 0.68);
+      border-radius: 14px;
+      padding: 15px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      position: relative;
+    }
+
+    .stage-num {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .stage h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .stage p {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .stage code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      color: #93c5fd;
+    }
+
+    /* Horizontal Bars */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .bar-name {
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .bar-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      height: 18px;
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .bar-seg {
+      height: 100%;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* SVG Charts */
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      color: #f8fafc;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    /* Donut + Storage Layout */
+    .donut-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .donut-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    /* Tech Stack & Findings */
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .dep-chip {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 10px 14px;
+      flex: 1 1 180px;
+    }
+
+    .dep-chip strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #f8fafc;
+    }
+
+    .dep-chip span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .insights-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .insights-list li {
+      background: rgba(15, 23, 42, 0.65);
+      border-left: 4px solid var(--cyan);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      color: #e2e8f0;
+    }
+
+    .insights-list li.warn { border-left-color: var(--amber); }
+    .insights-list li.good { border-left-color: var(--emerald); }
+    .insights-list li.info { border-left-color: var(--purple); }
+
+    .footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div id="tooltip" class="tooltip"></div>
+
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="badge-row">
+            <span class="badge badge-cyan">RAG + FastMCP</span>
+            <span class="badge badge-purple">FAISS Vector Store</span>
+            <span class="badge badge-emerald">Python &ge; 3.11 (uv)</span>
+            <span class="badge badge-amber">GitHub: Sambodh2108/MCP</span>
+          </div>
+          <h1>RAG_MCP_Project — Architecture &amp; Visual Summary</h1>
+          <p class="subtitle">
+            An end-to-end Retrieval-Augmented Generation (RAG) pipeline exposed as a Model Context Protocol (MCP) server.
+            It ingests PDF study guides, chunks text with overlap, generates normalized 384-dimensional sentence embeddings,
+            indexes them in FAISS for inner-product semantic search, and serves results via the
+            <strong>RAG Knowledge Assistant</strong> MCP tool.
+          </p>
+        </div>
+        <div class="repo-pill">
+          <div><span class="label">Package</span><span class="val">rag-mcp-project v0.1.0</span></div>
+          <div><span class="label">Branch</span><span class="val">main (3f86ebe)</span></div>
+          <div><span class="label">Tracked Files</span><span class="val">14 files</span></div>
+          <div><span class="label">Embedding Model</span><span class="val">all-MiniLM-L6-v2</span></div>
+          <div><span class="label">Knowledge PDF</span><span class="val">51 pages (15,443 words)</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-bar" style="background: linear-gradient(90deg, #22d3ee, #3b82f6);"></div>
+        <div class="kpi-label">Indexed Vector Chunks</div>
+        <div class="kpi-value" style="color: #67e8f9;">168</div>
+        <div class="kpi-sub">384-dim float32 &bull; FAISS <code>IndexFlatIP</code></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-bar" style="background: linear-gradient(90deg, #a855f7, #ec4899);"></div>
+        <div class="kpi-label">Source PDF Pages</div>
+        <div class="kpi-value" style="color: #f472b6;">51</div>
+        <div class="kpi-sub">Avg 3.29 chunks/page &bull; Max 6 (p.35)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-bar" style="background: linear-gradient(90deg, #10b981, #14b8a6);"></div>
+        <div class="kpi-label">Source Code Volume</div>
+        <div class="kpi-value" style="color: #6ee7b7;">312 <span style="font-size:1rem;font-weight:600;color:#94a3b8;">lines</span></div>
+        <div class="kpi-sub">176 executable lines across 4 modules</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-bar" style="background: linear-gradient(90deg, #f59e0b, #f43f5e);"></div>
+        <div class="kpi-label">Chunk Text Span</div>
+        <div class="kpi-value" style="color: #fcd34d;">640 <span style="font-size:1rem;font-weight:600;color:#94a3b8;">avg chars</span></div>
+        <div class="kpi-sub">Window 800 chars &bull; Overlap 120 chars</div>
+      </div>
+    </section>
+
+    <!-- Architecture Pipeline -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background: var(--cyan);"></span>End-to-End RAG &amp; MCP Execution Pipeline</div>
+        <div class="card-note">Offline Indexing (Steps 1–2) &rarr; Live Query Serving (Steps 3–4)</div>
+      </div>
+      <div class="pipeline">
+        <div class="stage" style="border-top: 3px solid #22d3ee;">
+          <span class="stage-num" style="background: rgba(34,211,238,0.16); color: #67e8f9;">1 &bull; Ingestion</span>
+          <h3><code>src/ingestion.py</code></h3>
+          <p>Reads <code>data/*.pdf</code> with <code>pypdf.PdfReader</code>, extracts 51 pages, and splits text (<code>chunk_size=800</code>, <code>overlap=120</code>) into 168 chunks saved to <code>chunks.json</code>.</p>
+        </div>
+        <div class="stage" style="border-top: 3px solid #6366f1;">
+          <span class="stage-num" style="background: rgba(99,102,241,0.18); color: #a5b4fc;">2 &bull; Embeddings</span>
+          <h3><code>src/embeddings.py</code></h3>
+          <p>Encodes 168 chunks using <code>all-MiniLM-L6-v2</code> (<code>batch_size=16</code>, normalized L2) into <code>faiss.IndexFlatIP(384)</code> &amp; writes <code>faiss.index</code> + <code>metadata.json</code>.</p>
+        </div>
+        <div class="stage" style="border-top: 3px solid #a855f7;">
+          <span class="stage-num" style="background: rgba(168,85,247,0.18); color: #d8b4fe;">3 &bull; Retrieval</span>
+          <h3><code>src/retrieval.py</code></h3>
+          <p>Loads model, FAISS index, and metadata; provides <code>search_documents(query, top_k=3)</code> returning text, source, page, and cosine similarity score.</p>
+        </div>
+        <div class="stage" style="border-top: 3px solid #ec4899;">
+          <span class="stage-num" style="background: rgba(236,72,153,0.18); color: #f9a8d4;">4 &bull; MCP Server</span>
+          <h3><code>src/server.py</code></h3>
+          <p>Runs <code>FastMCP("RAG Knowledge Assistant")</code> over stdio, exposing <code>search_rag_documents(query, top_k)</code> with input validation (<code>1 &le; top_k &le; 10</code>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 1: Module Breakdown + Chunk Length Buckets -->
+    <section class="grid-2">
+      <!-- Module Breakdown Bars -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot" style="background: var(--purple);"></span>Python Source Module Breakdown</div>
+          <div class="card-note">Code lines vs. whitespace &amp; comments (Total: 312 lines)</div>
+        </div>
+        <div class="bar-list" id="module-bars"></div>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-swatch" style="background: linear-gradient(90deg, #22d3ee, #3b82f6);"></span>Executable Code Lines</div>
+          <div class="legend-item"><span class="legend-swatch" style="background: rgba(148, 163, 184, 0.35);"></span>Comments &amp; Blank Lines</div>
+        </div>
+      </div>
+
+      <!-- Chunk Character Length Distribution -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot" style="background: var(--pink);"></span>Chunk Character Length Distribution</div>
+          <div class="card-note">168 total chunks &bull; Min 8, Avg 640.0, Max 800 chars</div>
+        </div>
+        <div class="bar-list" id="bucket-bars"></div>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-swatch" style="background: #f43f5e;"></span>Tail / Short (&le;400)</div>
+          <div class="legend-item"><span class="legend-swatch" style="background: #f59e0b;"></span>Medium (401–600)</div>
+          <div class="legend-item"><span class="legend-swatch" style="background: #10b981;"></span>Near-Full (601–799)</div>
+          <div class="legend-item"><span class="legend-swatch" style="background: #6366f1;"></span>Full Window (800)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chunks per PDF Page (51-Bar Chart) -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="dot" style="background: var(--emerald);"></span>Chunks Extracted per PDF Page (Pages 1–51)</div>
+        <div class="card-note">Hover any bar for exact page chunk count &bull; Peak density: Page 35 (6 chunks)</div>
+      </div>
+      <div class="svg-wrap">
+        <svg id="page-chart" viewBox="0 0 1120 290" aria-label="Chunks per PDF page bar chart"></svg>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-swatch" style="background: #38bdf8;"></span>1–2 chunks (Sparse / Section Breaks)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background: #818cf8;"></span>3 chunks (Standard)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background: #c084fc;"></span>4 chunks (Dense)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background: #f472b6;"></span>5 chunks (High Density)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background: #f59e0b;"></span>6 chunks (Peak: Page 35)</div>
+      </div>
+    </section>
+
+    <!-- Row 2: Storage Footprint Donut + Dependencies & Insights -->
+    <section class="grid-2">
+      <!-- Storage Footprint -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot" style="background: var(--amber);"></span>Tracked Artifact &amp; Storage Footprint</div>
+          <div class="card-note">1,270.7 KB (1.24 MB) across primary tracked files (excl. .pyc)</div>
+        </div>
+        <div class="donut-layout">
+          <svg id="donut-chart" viewBox="0 0 220 220" width="220" height="220" aria-label="Storage footprint donut chart"></svg>
+          <div class="bar-list" id="storage-bars"></div>
+        </div>
+      </div>
+
+      <!-- Dependencies & Engineering Observations -->
+      <div class="card" style="display:flex; flex-direction:column; gap:18px;">
+        <div>
+          <div class="card-header" style="margin-bottom:12px;">
+            <div class="card-title"><span class="dot" style="background: var(--blue);"></span>Core Stack (<code>pyproject.toml</code>)</div>
+            <div class="card-note">5 direct deps &rarr; 93 locked in <code>uv.lock</code></div>
+          </div>
+          <div class="pill-grid">
+            <div class="dep-chip" style="border-top: 3px solid #22d3ee;">
+              <strong>mcp[cli] &gt;=1.28,&lt;2</strong>
+              <span>FastMCP server &amp; stdio tool runtime</span>
+            </div>
+            <div class="dep-chip" style="border-top: 3px solid #6366f1;">
+              <strong>sentence-transformers &gt;=6.3.0</strong>
+              <span>384-d embeddings (all-MiniLM-L6-v2)</span>
+            </div>
+            <div class="dep-chip" style="border-top: 3px solid #a855f7;">
+              <strong>faiss-cpu &gt;=1.16.0</strong>
+              <span>Exact cosine search (IndexFlatIP)</span>
+            </div>
+            <div class="dep-chip" style="border-top: 3px solid #ec4899;">
+              <strong>pypdf &gt;=7.2.0</strong>
+              <span>PDF page text extraction</span>
+            </div>
+            <div class="dep-chip" style="border-top: 3px solid #10b981;">
+              <strong>numpy &gt;=2.4.6</strong>
+              <span>float32 embedding matrix ops</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card-header" style="margin-bottom:10px;">
+            <div class="card-title"><span class="dot" style="background: var(--teal);"></span>Codebase Analysis &amp; Observations</div>
+          </div>
+          <ul class="insights-list">
+            <li class="good"><strong>Clean Modular Separation:</strong> Ingestion, embedding generation, FAISS retrieval, and MCP tool registration are cleanly isolated into 4 concise scripts (176 code lines total).</li>
+            <li class="info"><strong>Knowledge Content:</strong> Indexes <em>GenAI &amp; RAG Roadmap</em> (16 modules, 89 interview questions, 15,443 extracted words from Transformer to Agentic RAG &amp; Deployment).</li>
+            <li class="warn"><strong>Missing <code>.gitignore</code>:</strong> Three <code>src/__pycache__/*.pyc</code> bytecode files are committed on GitHub; adding a Python <code>.gitignore</code> will keep future commits clean.</li>
+            <li class="warn"><strong>Duplicate Store JSON &amp; Run Mode:</strong> <code>chunks.json</code> and <code>metadata.json</code> are byte-identical (130.3 KB each), and <code>server.py</code> uses relative import <code>.retrieval</code> (launch via <code>uv run python -m src.server</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Generated from repository inspection of <strong>RAG_MCP_Project</strong> (<code>Sambodh2108/MCP</code> @ <code>3f86ebe</code>) &bull; All metrics measured directly from source files, FAISS index, and JSON store.
+    </footer>
+  </div>
+
+  <script>
+    const tooltip = document.getElementById("tooltip");
+
+    function showTooltip(evt, html) {
+      tooltip.innerHTML = html;
+      tooltip.style.opacity = "1";
+      tooltip.style.left = Math.min(evt.clientX + 14, window.innerWidth - 230) + "px";
+      tooltip.style.top = (evt.clientY - 38) + "px";
+    }
+
+    function hideTooltip() {
+      tooltip.style.opacity = "0";
+    }
+
+    // 1. Module Breakdown Horizontal Stacked Bars
+    const modules = [
+      { name: "src/ingestion.py", total: 107, code: 58, funcs: "3 funcs (load_pdfs, chunk_documents, main)", bytes: "2,189 B", grad: "linear-gradient(90deg, #22d3ee, #3b82f6)" },
+      { name: "src/retrieval.py", total: 78, code: 40, funcs: "1 func (search_documents)", bytes: "1,854 B", grad: "linear-gradient(90deg, #818cf8, #a855f7)" },
+      { name: "src/embeddings.py", total: 77, code: 45, funcs: "1 func (generate_embeddings)", bytes: "1,815 B", grad: "linear-gradient(90deg, #a855f7, #ec4899)" },
+      { name: "src/server.py", total: 50, code: 33, funcs: "1 tool (search_rag_documents)", bytes: "1,147 B", grad: "linear-gradient(90deg, #10b981, #14b8a6)" }
+    ];
+
+    const maxLines = 107;
+    const moduleBarsEl = document.getElementById("module-bars");
+    modules.forEach((m) => {
+      const codePct = (m.code / maxLines) * 100;
+      const nonCodePct = ((m.total - m.code) / maxLines) * 100;
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <div class="bar-item-head">
+          <span class="bar-name">${m.name}</span>
+          <span class="bar-meta">${m.code} code / ${m.total} total lines &bull; ${m.bytes}</span>
+        </div>
+        <div class="bar-track" title="${m.funcs}">
+          <div class="bar-seg" style="width:${codePct.toFixed(1)}%; background:${m.grad};"></div>
+          <div class="bar-seg" style="width:${nonCodePct.toFixed(1)}%; background:rgba(148,163,184,0.32);"></div>
+        </div>
+        <div style="font-size:0.76rem; color:#94a3b8; margin-top:4px;">${m.funcs}</div>
+      `;
+      moduleBarsEl.appendChild(div);
+    });
+
+    // 2. Chunk Character Length Buckets
+    const buckets = [
+      { label: "800 chars (Full Window)", count: 72, color: "linear-gradient(90deg, #6366f1, #8b5cf6)" },
+      { label: "601 – 799 chars (Near-Full)", count: 50, color: "linear-gradient(90deg, #10b981, #22d3ee)" },
+      { label: "401 – 600 chars (Medium)", count: 11, color: "linear-gradient(90deg, #f59e0b, #fbbf24)" },
+      { label: "201 – 400 chars (Short)", count: 15, color: "linear-gradient(90deg, #fb7185, #f43f5e)" },
+      { label: "1 – 200 chars (Page Tails)", count: 20, color: "linear-gradient(90deg, #ec4899, #f43f5e)" }
+    ];
+
+    const bucketBarsEl = document.getElementById("bucket-bars");
+    buckets.forEach((b) => {
+      const pctOfChunks = ((b.count / 168) * 100).toFixed(1);
+      const barWidth = ((b.count / 72) * 100).toFixed(1);
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <div class="bar-item-head">
+          <span class="bar-name">${b.label}</span>
+          <span class="bar-meta"><strong>${b.count}</strong> chunks (${pctOfChunks}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${barWidth}%; background:${b.color};"></div>
+        </div>
+      `;
+      bucketBarsEl.appendChild(div);
+    });
+
+    // 3. Chunks per PDF Page (51-Bar SVG Chart)
+    const pageCounts = [
+      2, 5, 2, 3, 3, 4, 4, 1, 3, 5,
+      3, 2, 4, 4, 4, 4, 3, 3, 4, 4,
+      2, 4, 3, 4, 5, 1, 5, 4, 5, 2,
+      2, 5, 4, 2, 6, 5, 1, 3, 4, 2,
+      3, 3, 3, 4, 3, 3, 3, 3, 3, 3,
+      1
+    ];
+
+    function barColor(count) {
+      if (count >= 6) return "#f59e0b";
+      if (count === 5) return "#f472b6";
+      if (count === 4) return "#c084fc";
+      if (count === 3) return "#818cf8";
+      return "#38bdf8";
+    }
+
+    const svg = document.getElementById("page-chart");
+    const svgNS = "http://www.w3.org/2000/svg";
+    const W = 1120, H = 290;
+    const padL = 44, padR = 16, padT = 20, padB = 40;
+    const chartW = W - padL - padR;
+    const chartH = H - padT - padB;
+    const maxCount = 6;
+
+    // Horizontal grid lines
+    for (let v = 0; v <= maxCount; v++) {
+      const y = padT + chartH - (v / maxCount) * chartH;
+      const line = document.createElementNS(svgNS, "line");
+      line.setAttribute("x1", padL);
+      line.setAttribute("x2", W - padR);
+      line.setAttribute("y1", y);
+      line.setAttribute("y2", y);
+      line.setAttribute("stroke", v === 0 ? "rgba(148,163,184,0.35)" : "rgba(148,163,184,0.12)");
+      line.setAttribute("stroke-dasharray", v === 0 ? "none" : "4 4");
+      svg.appendChild(line);
+
+      const lbl = document.createElementNS(svgNS, "text");
+      lbl.setAttribute("x", padL - 10);
+      lbl.setAttribute("y", y + 4);
+      lbl.setAttribute("text-anchor", "end");
+      lbl.setAttribute("fill", "#94a3b8");
+      lbl.setAttribute("font-size", "11");
+      lbl.textContent = v;
+      svg.appendChild(lbl);
+    }
+
+    const slotW = chartW / pageCounts.length;
+    const barW = Math.max(10, slotW - 5);
+
+    pageCounts.forEach((cnt, idx) => {
+      const pageNum = idx + 1;
+      const h = (cnt / maxCount) * chartH;
+      const x = padL + idx * slotW + (slotW - barW) / 2;
+      const y = padT + chartH - h;
+
+      const rect = document.createElementNS(svgNS, "rect");
+      rect.setAttribute("x", x);
+      rect.setAttribute("y", y);
+      rect.setAttribute("width", barW);
+      rect.setAttribute("height", h);
+      rect.setAttribute("rx", "4");
+      rect.setAttribute("fill", barColor(cnt));
+      rect.style.cursor = "pointer";
+      rect.style.transition = "opacity 0.15s ease";
+
+      rect.addEventListener("mousemove", (e) => {
+        rect.setAttribute("opacity", "0.82");
+        showTooltip(e, `<strong>Page ${pageNum}</strong><br/>Chunks: <strong>${cnt}</strong>`);
+      });
+      rect.addEventListener("mouseleave", () => {
+        rect.setAttribute("opacity", "1");
+        hideTooltip();
+      });
+      svg.appendChild(rect);
+
+      if (pageNum === 1 || pageNum % 5 === 0 || pageNum === 51) {
+        const xl = document.createElementNS(svgNS, "text");
+        xl.setAttribute("x", x + barW / 2);
+        xl.setAttribute("y", H - 16);
+        xl.setAttribute("text-anchor", "middle");
+        xl.setAttribute("fill", "#94a3b8");
+        xl.setAttribute("font-size", "11");
+        xl.textContent = "p." + pageNum;
+        svg.appendChild(xl);
+      }
+    });
+
+    // 4. Storage Footprint Donut + Bars
+    const storage = [
+      { label: "uv.lock (93 packages)", bytes: 434026, color: "#3b82f6" },
+      { label: "GenAI_RAG_Roadmap.pdf", bytes: 341287, color: "#ec4899" },
+      { label: "faiss.index (168x384)", bytes: 258093, color: "#a855f7" },
+      { label: "chunks.json", bytes: 130303, color: "#10b981" },
+      { label: "metadata.json", bytes: 130303, color: "#22d3ee" },
+      { label: "src/*.py + pyproject.toml", bytes: 7230, color: "#f59e0b" }
+    ];
+
+    const totalBytes = storage.reduce((acc, s) => acc + s.bytes, 0);
+    const donutSvg = document.getElementById("donut-chart");
+    const cx = 110, cy = 110, r = 78, circ = 2 * Math.PI * r;
+    let offset = 0;
+
+    storage.forEach((item) => {
+      const frac = item.bytes / totalBytes;
+      const dash = frac * circ;
+      const circle = document.createElementNS(svgNS, "circle");
+      circle.setAttribute("cx", cx);
+      circle.setAttribute("cy", cy);
+      circle.setAttribute("r", r);
+      circle.setAttribute("fill", "transparent");
+      circle.setAttribute("stroke", item.color);
+      circle.setAttribute("stroke-width", "28");
+      circle.setAttribute("stroke-dasharray", `${dash} ${circ - dash}`);
+      circle.setAttribute("stroke-dashoffset", -offset);
+      circle.setAttribute("transform", `rotate(-90 ${cx} ${cy})`);
+      circle.style.cursor = "pointer";
+      circle.addEventListener("mousemove", (e) => {
+        showTooltip(e, `<strong>${item.label}</strong><br/>${(item.bytes / 1024).toFixed(1)} KB (${(frac * 100).toFixed(1)}%)`);
+      });
+      circle.addEventListener("mouseleave", hideTooltip);
+      donutSvg.appendChild(circle);
+      offset += dash;
+    });
+
+    const centerTextTop = document.createElementNS(svgNS, "text");
+    centerTextTop.setAttribute("x", cx);
+    centerTextTop.setAttribute("y", cy - 2);
+    centerTextTop.setAttribute("text-anchor", "middle");
+    centerTextTop.setAttribute("fill", "#f8fafc");
+    centerTextTop.setAttribute("font-size", "20");
+    centerTextTop.setAttribute("font-weight", "800");
+    centerTextTop.textContent = (totalBytes / (1024 * 1024)).toFixed(2) + " MB";
+    donutSvg.appendChild(centerTextTop);
+
+    const centerTextSub = document.createElementNS(svgNS, "text");
+    centerTextSub.setAttribute("x", cx);
+    centerTextSub.setAttribute("y", cy + 16);
+    centerTextSub.setAttribute("text-anchor", "middle");
+    centerTextSub.setAttribute("fill", "#94a3b8");
+    centerTextSub.setAttribute("font-size", "11");
+    centerTextSub.textContent = "Tracked Size";
+    donutSvg.appendChild(centerTextSub);
+
+    const storageBarsEl = document.getElementById("storage-bars");
+    storage.forEach((s) => {
+      const pct = ((s.bytes / totalBytes) * 100).toFixed(1);
+      const kb = (s.bytes / 1024).toFixed(1);
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <div class="bar-item-head" style="margin-bottom:4px;">
+          <span class="bar-name" style="display:flex;align-items:center;gap:7px;font-size:0.83rem;">
+            <span class="legend-swatch" style="background:${s.color};"></span>${s.label}
+          </span>
+          <span class="bar-meta">${kb} KB (${pct}%)</span>
+        </div>
+        <div class="bar-track" style="height:10px;">
+          <div class="bar-fill" style="width:${Math.max(1.5, (s.bytes / 434026) * 100).toFixed(1)}%; background:${s.color};"></div>
+        </div>
+      `;
+      storageBarsEl.appendChild(div);
+    });
+  </script>
+</body>
+</html>
